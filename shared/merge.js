@@ -265,7 +265,10 @@ export function groupSameClauseFacts(original, items) {
     g.quote.start = Math.min(g.quote.start, it.quote.start);
     g.quote.end = Math.max(g.quote.end, it.quote.end);
     g.quote.text = original.slice(g.quote.start, g.quote.end);
-    g.summary = `${g.summary}; ${it.summary}`.slice(0, 300);
+    // "Platform: iOS" + "Platform: Android" -> "Platform: iOS; Android"
+    const label = g.summary.match(/^[^:]{1,40}: /)?.[0];
+    const extra = label && it.summary.startsWith(label) ? it.summary.slice(label.length) : it.summary;
+    g.summary = `${g.summary}; ${extra}`.slice(0, 300);
   }
   return out;
 }

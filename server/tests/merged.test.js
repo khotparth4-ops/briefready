@@ -103,6 +103,7 @@ describe("Ported from briefready-main", () => {
     const confirmed = (cat) => review.items.filter((i) => i.status === "confirmed" && i.category === cat);
     assert.equal(confirmed("platform").length, 1);
     assert.equal(confirmed("platform")[0].quote.text, "iOS and Android");
+    assert.equal(confirmed("platform")[0].summary, "Platform: iOS; Android", "label not repeated");
     assert.equal(confirmed("deadline").length, 1);
     assert.match(confirmed("deadline")[0].quote.text, /1 June.*1 July/);
     assert.equal(confirmed("feature").length, 2, "features stay separate");
