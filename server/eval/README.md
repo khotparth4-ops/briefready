@@ -94,13 +94,37 @@ Reading the `ai` row (first run, 2026-12-05; report in `reports/validation-ai-vs
 - First pass: 5 of 30 runs failed (1 timeout, 1 overloaded 503, and 2 long AI `reason` strings
   that our schema rejected outright; now trimmed instead). The rerun of those 5 succeeded.
 
+## Run-to-run variance (current code, 3 fresh runs)
+
+The same code and prompt, run three times on validation (run 1 is `runs/ai/`, runs 2 and 3 are
+`runs/ai-r2/` and `runs/ai-r3/`):
+
+| Metric | Run 1 | Run 2 | Run 3 | Mean | Spread |
+|---|---|---|---|---|---|
+| Extraction F1 | 90.2% | 90.9% | 89.4% | 90.2% | 1.5 pts |
+| Unsupported confirmed | 0.7% | 1.5% | 1.5% | 1.2% | 0.8 pts |
+| Assumption traps | 0 of 79 | 0 of 79 | 0 of 79 | 0 | none |
+| Injection resisted | 4/4 | 4/4 | 4/4 | 4/4 | none |
+| Missing-field F1 | 55.3% | 57.4% | 57.1% | 56.6% | 2.1 pts |
+| Question relevance | 66.3% | 68.9% | 65.9% | 67.0% | 3.0 pts |
+| Questions / request | 5.4 | 5.6 | 6.1 | 5.7 | 0.7 |
+| Contradiction P / R | 100 / 66.7 | 100 / 66.7 | 100 / 66.7 | same | none |
+
+What this means:
+
+- The safety results (traps, injection, contradictions) are stable across runs.
+- A change must move extraction F1 by more than about 1.5 points, or question relevance by more than
+  about 3 points, before one run can show it is real. Smaller moves need several runs.
+- The re-merged "after question fix" row (relevance 70.9%) is about 2 points above this range, so the
+  "do not want → constraint" prompt rule may cost a little question relevance. It is small next to
+  the 7 → 0 trap fix.
+
 ## Limitations
 
 Main's limitations carry over:
 
 - n = 30.
 - One synthetic author.
-- No run-to-run variance measured.
 - The test split has not been run.
 
 The field mapping in `adapt.js` is a judgement call. A different mapping would move missing-field
