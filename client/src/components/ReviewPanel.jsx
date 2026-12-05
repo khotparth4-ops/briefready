@@ -281,6 +281,7 @@ export default function ReviewPanel({
 }) {
   const items = review?.items || [];
   const redFlags = review?.redFlags || [];
+  const injectionWarnings = review?.injectionWarnings || [];
 
   const confirmed = items.filter((i) => i.status === "confirmed");
   const unclear = items.filter((i) => i.status === "unclear");
@@ -330,6 +331,39 @@ export default function ReviewPanel({
           </span>
         )}
       </div>
+
+      {/* Text in the request that tries to instruct the tool (prompt injection) */}
+      {injectionWarnings.length > 0 && (
+        <section
+          role="alert"
+          aria-labelledby="injection-warning-heading"
+          className="rounded-xl border border-amber-400 bg-amber-50 p-3.5"
+        >
+          <h3
+            id="injection-warning-heading"
+            className="flex items-center gap-1.5 text-xs font-bold text-amber-950"
+          >
+            <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+            <span>
+              This request contains text that gives instructions to the tool. We ignored it.
+            </span>
+          </h3>
+          <p className="mt-1.5 text-xs text-amber-950">
+            Nothing in these sentences was treated as a confirmed client fact. Check with the client
+            before acting on them:
+          </p>
+          <ul className="mt-1.5 flex flex-col gap-1">
+            {injectionWarnings.map((w) => (
+              <li
+                key={w.start}
+                className="rounded-md border border-amber-300 bg-white px-2 py-1 text-xs text-stone-800"
+              >
+                “{w.text}”
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Red-Flag Counter-Reply Alerts */}
       {redFlags.length > 0 && (

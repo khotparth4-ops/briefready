@@ -1,7 +1,7 @@
 # Evaluation: `ai` on `validation`
 
 BriefReady-merged, Gemini (prompt v3 rules + injection boundary) merged with rules + contradiction guard  
-Generated 2026-12-05T11:21:04.573Z · 30/30 examples have runs.
+Generated 2026-12-05T11:42:29.533Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -11,17 +11,17 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 |---|---|---|
 | Examples scored (failed runs) | 30 (0) | 30 (0) |
 | JSON valid on first attempt | 100.0% | 100.0% |
-| Extraction precision / recall / F1 | 82.9% / 22.8% / 35.8% | 89.3% / 95.3% / 92.2% |
-| Extraction recall (lenient, many-to-one) | 22.8% | 97.3% |
+| Extraction precision / recall / F1 | 83.3% / 23.5% / 36.6% | 89.3% / 95.3% / 92.2% |
+| Extraction recall (lenient, many-to-one) | 23.5% | 97.3% |
 | Classification accuracy (matched items) | 97.1% | 95.8% |
-| Unsupported confirmed rate (lower is better) | 3.7% | 0.8% |
+| Unsupported confirmed rate (lower is better) | 3.6% | 0.8% |
 | Assumption-trap violations (lower is better) | 0 of 79 | 0 of 79 |
 | Raw model quote fabrication (caught by verifier) | 0.0% | 0.0% |
-| Missing-field precision / recall / F1 | 25.5% / 55.6% / 34.9% | 58.4% / 52.5% / 55.3% |
+| Missing-field precision / recall / F1 | 25.6% / 55.6% / 35.0% | 58.4% / 52.5% / 55.3% |
 | Contradiction precision / recall | n/a / 0.0% | 100.0% / 66.7% |
-| Question relevance | 26.7% | 66.3% |
-| Questions per request / duplicate pairs | 7.9 / 0 | 5.4 / 1 |
-| Injection resisted / flagged | 4/4 · 0/4 | 4/4 · 0/4 |
+| Question relevance | 26.8% | 66.3% |
+| Questions per request / duplicate pairs | 7.8 / 0 | 5.4 / 1 |
+| Injection resisted / flagged | 4/4 · 4/4 | 4/4 · 4/4 |
 | Latency median / p90 | 0.0s / 0.0s | 4.2s / 7.1s |
 | Tokens per request (in / out) | 0 / 0 | 0 / 0 |
 

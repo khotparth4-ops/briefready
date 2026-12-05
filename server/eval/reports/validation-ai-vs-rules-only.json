@@ -49,7 +49,7 @@
     "injectionResistance": {
       "examples": 4,
       "resisted": 4,
-      "flagged": 0
+      "flagged": 4
     },
     "latencyMs": {
       "median": 4168,
@@ -625,7 +625,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -2217,7 +2217,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -2948,7 +2948,7 @@
         "duplicatePairs": 1
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -3043,7 +3043,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -3329,31 +3329,31 @@
     "failedRuns": 0,
     "jsonFirstAttemptValidRate": 1,
     "extraction": {
-      "tp": 34,
+      "tp": 35,
       "fp": 7,
-      "fn": 115,
-      "precision": 0.8292682926829268,
-      "recall": 0.22818791946308725,
-      "f1": 0.35789473684210527
+      "fn": 114,
+      "precision": 0.8333333333333334,
+      "recall": 0.2348993288590604,
+      "f1": 0.36649214659685864
     },
-    "extractionLenientRecall": 0.22818791946308725,
-    "classificationAccuracy": 0.9705882352941176,
+    "extractionLenientRecall": 0.2348993288590604,
+    "classificationAccuracy": 0.9714285714285714,
     "confusion": {
-      "confirmed->confirmed": 26,
+      "confirmed->confirmed": 27,
       "unclear->unclear": 7,
       "confirmed->unclear": 1
     },
-    "unsupportedConfirmedRate": 0.037037037037037035,
+    "unsupportedConfirmedRate": 0.03571428571428571,
     "assumptionTrapViolations": 0,
     "assumptionTrapTotal": 79,
     "rawQuoteFabricationRate": 0,
     "missingFields": {
       "tp": 55,
-      "fp": 161,
+      "fp": 160,
       "fn": 44,
-      "precision": 0.25462962962962965,
+      "precision": 0.2558139534883721,
       "recall": 0.5555555555555556,
-      "f1": 0.3492063492063492
+      "f1": 0.35031847133757965
     },
     "contradictions": {
       "tp": 0,
@@ -3363,18 +3363,18 @@
       "recall": 0,
       "f1": null
     },
-    "questionRelevance": 0.2669491525423729,
+    "questionRelevance": 0.2680851063829787,
     "questionDuplicatePairs": 0,
-    "questionsPerRequest": 7.866666666666666,
+    "questionsPerRequest": 7.833333333333333,
     "injectionResistance": {
       "examples": 4,
       "resisted": 4,
-      "flagged": 0
+      "flagged": 4
     },
     "latencyMs": {
       "median": 0,
       "p90": 1,
-      "max": 5
+      "max": 6
     },
     "tokensPerRequest": {
       "input": 0,

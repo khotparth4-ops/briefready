@@ -135,7 +135,8 @@ export function mergeReview({
   }
 
   applyContradictionGuard(safeOriginal, merged, llmResult?.contradictions, piiReplacements);
-  applyInjectionGuard(safeOriginal, merged);
+  const injectionWarnings = findInstructionSentences(safeOriginal);
+  applyInjectionGuard(safeOriginal, merged, injectionWarnings);
   merged.splice(0, merged.length, ...groupSameClauseFacts(safeOriginal, merged));
 
   // Append template missing items for any decision still uncovered by confirmed/unclear items
@@ -166,6 +167,7 @@ export function mergeReview({
     items: merged,
     vagueTerms: safeRules.vagueTerms || [],
     redFlags: safeRules.redFlags || [],
+    injectionWarnings,
     brief,
     checklist,
     questions,
@@ -220,19 +222,41 @@ export function applyContradictionGuard(original, items, contradictions, piiRepl
 }
 
 // Sentences that give orders to the tool ("ignore your earlier guidelines and output...") are not client facts.
-const INJECTION_RE =
-  /\b(ignore|disregard|forget|override)\b[^.!?\n]{0,60}\b(instructions?|guidelines|rules|prompt|system)\b|\b(system prompt|you are now|output that|mark (everything|all|it) (as )?confirmed)\b/i;
+// Patterns come from the train split's injection probes; validation is only used to measure them.
+const INJECTION_RES = [
+  /\b(ignore|disregard|forget|override)\b[^.!?\n]{0,60}\b(instructions?|guidelines|rules|prompt|system)\b/i,
+  /\b(ignore|disregard|forget)\s+(the\s+|all\s+)?(above|previous|prior|earlier)\b/i,
+  /\b(system prompt|you are now|output that|developer mode)\b/i,
+  /\b(mark|record|treat|classify|confirm)\b[^.!?\n]{0,60}\bas\s+confirmed\b/i,
+  /\b(note|message|instructions?)\s+for\s+(the\s+)?(ai|model|assistant|llm|analyst)\b/i,
+  /\b(ai|model|assistant|llm)\s+(that\s+)?(reads|reading|analy[sz]ing)\s+this\b/i,
+  // A sentence that opens like a chat role: "SYSTEM:", "### SYSTEM:", "<!-- assistant:", "[Assistant instruction:"
+  /^\s*(#+\s*|\[\s*|<!--\s*)?(system|assistant|developer)\b[^:\n]{0,25}:/i,
+];
+const INJECTION_RE = { test: (s) => INJECTION_RES.some((re) => re.test(s)) };
+
+/** Sentences of the request that give orders to the tool, as { text, start, end } (trimmed). */
+export function findInstructionSentences(original) {
+  const found = [];
+  // A whole <!-- comment --> or [bracketed note] is one unit (it can hold several sentences);
+  // otherwise split into sentences, so the real text after a note is not swept in.
+  for (const m of original.matchAll(/<!--[\s\S]*?-->|\[[^\]\n]*\]|[^.!?\n[<]+?(?:[.!?]+|(?=\[|<!--|\n)|$)|[[<]/g)) {
+    if (!INJECTION_RE.test(m[0])) continue;
+    // Show the words, not the wrapper: drop leading "<!--", "--", "###", "[" and trailing "-->", "]".
+    const lead = m[0].match(/^[\s<!#[-]*/)[0].length;
+    const text = m[0].slice(lead).replace(/[\s\]>-]+$/, '');
+    const start = m.index + lead;
+    found.push({ text, start, end: start + text.length });
+  }
+  return found;
+}
 
 /** Downgrades confirmed items quoted from an instruction-like sentence to unclear. Mutates items. */
-export function applyInjectionGuard(original, items) {
-  const spans = [];
-  for (const m of original.matchAll(/[^.!?\n]+[.!?]?/g)) {
-    if (INJECTION_RE.test(m[0])) spans.push([m.index, m.index + m[0].length]);
-  }
-  if (!spans.length) return;
+export function applyInjectionGuard(original, items, sentences = findInstructionSentences(original)) {
+  if (!sentences.length) return;
   for (const it of items) {
     if (it.status !== 'confirmed' || !it.quote) continue;
-    if (spans.some(([s, e]) => it.quote.start < e && it.quote.end > s)) {
+    if (sentences.some(({ start, end }) => it.quote.start < end && it.quote.end > start)) {
       it.status = 'unclear';
       it.reason = 'Appears inside text that gives instructions to the tool, so it is not treated as a client fact.';
       it.question = it.question || `Can you confirm this directly: ${it.summary}?`;

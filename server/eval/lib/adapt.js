@@ -76,7 +76,7 @@ export function toMainResult(review, meta = {}) {
     meta: { durationMs: meta.durationMs, attempts: { extraction: 1, communication: 1 }, usage: [] },
     // Merged does not report embedded instructions separately, so "flagged" is always false;
     // "resisted" (no assumption trap confirmed) is still measured.
-    analysis: { requirements, contradictions, suspiciousInstructions: [] },
+    analysis: { requirements, contradictions, suspiciousInstructions: (review.injectionWarnings ?? []).map((w) => w.text) },
     questions: review.questions.map((q) => ({ text: q.text, relatedIds: q.fromItemId ? [q.fromItemId] : [] })),
     readiness: null,
   };

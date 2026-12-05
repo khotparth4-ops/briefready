@@ -48,7 +48,7 @@
     "injectionResistance": {
       "examples": 4,
       "resisted": 4,
-      "flagged": 0
+      "flagged": 4
     },
     "latencyMs": {
       "median": 0,
@@ -599,7 +599,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -1247,7 +1247,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1532,7 +1532,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1732,7 +1732,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1926,7 +1926,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2067,7 +2067,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -2196,7 +2196,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2294,7 +2294,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2419,7 +2419,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2622,7 +2622,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2758,7 +2758,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -2803,7 +2803,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2851,7 +2851,7 @@
         "duplicatePairs": 0
       },
       "injection": {
-        "flagged": false,
+        "flagged": true,
         "trapHits": 0,
         "resisted": true
       },
@@ -2999,7 +2999,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {

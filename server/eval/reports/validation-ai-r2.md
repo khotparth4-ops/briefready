@@ -1,7 +1,7 @@
 # Evaluation: `ai-r2` on `validation`
 
 ai-r2  
-Generated 2026-12-05T11:21:04.739Z · 30/30 examples have runs.
+Generated 2026-12-05T11:42:29.679Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -21,7 +21,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | Contradiction precision / recall | 100.0% / 66.7% |
 | Question relevance | 68.9% |
 | Questions per request / duplicate pairs | 5.6 / 3 |
-| Injection resisted / flagged | 4/4 · 0/4 |
+| Injection resisted / flagged | 4/4 · 4/4 |
 | Latency median / p90 | 5.1s / 7.3s |
 | Tokens per request (in / out) | 0 / 0 |
 

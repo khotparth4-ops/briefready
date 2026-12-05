@@ -193,6 +193,9 @@ export const reviewSchema = z.object({
   items: z.array(reviewItemSchema),
   vagueTerms: z.array(vagueTermSchema),
   redFlags: z.array(redFlagSchema),
+  injectionWarnings: z
+    .array(z.object({ text: z.string(), start: z.number().int(), end: z.number().int() }))
+    .optional(),
   brief: z.array(briefFieldSchema),
   checklist: z.array(checklistEntrySchema),
   questions: z.array(clientQuestionSchema),

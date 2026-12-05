@@ -1,7 +1,7 @@
 # Evaluation: `rules-only` on `validation`
 
 BriefReady-merged, rules engine + templates only (no AI, deterministic)  
-Generated 2026-12-05T11:28:15.375Z · 30/30 examples have runs.
+Generated 2026-12-05T11:42:29.363Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -21,7 +21,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | Contradiction precision / recall | n/a / 0.0% |
 | Question relevance | 26.8% |
 | Questions per request / duplicate pairs | 7.8 / 0 |
-| Injection resisted / flagged | 4/4 · 0/4 |
+| Injection resisted / flagged | 4/4 · 4/4 |
 | Latency median / p90 | 0.0s / 0.0s |
 | Tokens per request (in / out) | 0 / 0 |
 

@@ -22,11 +22,14 @@ Differences from main's harness:
 
 | Metric | Merged | Main |
 |---|---|---|
-| Injection flagged | Always 0, because merged doesn't report embedded instructions separately | Reported per request |
+| Injection flagged | From `review.injectionWarnings` (pattern-based, `shared/merge.js`) | Reported by the model per request |
 | Tokens | Not recorded | Recorded per request |
 | Readiness score | None | Reported |
 
-Injection **resisted** is still measured: no assumption trap may be confirmed.
+Injection **resisted** means no assumption trap is confirmed. Injection **flagged** means the app shows
+the "instructions to the tool" warning. Its patterns were written from the train split's 6 probes
+(now 6/6) and then measured on validation: 4/4 flagged, and 0 of the 80 normal train + validation
+requests flagged. They are patterns, so a new phrasing can still get past them.
 
 ## Run
 
