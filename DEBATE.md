@@ -43,7 +43,7 @@ Base: **V2**, kept whole. Ported from Main:
 1. **Prompt-injection boundary.** The request goes between random `<<<CLIENT_REQUEST_xxxx>>>` markers, and the prompt has a rule that text inside them is data, not instructions (`server/src/services/geminiService.js` → `buildUserPrompt`).
 2. **Prompt v3 rules**, the eval-driven ones: one quote supports one status; features stated only in vague words are unclear; suggestions and "maybe" are unclear; missing decisions must be needed by this request.
 3. **Contradiction guard.** Gemini now also returns `contradictions` (pairs of quotes). In `shared/merge.js` → `applyContradictionGuard`, both quotes must verify in the original text. Any confirmed item on either side is held as unclear, so it leaves the brief. A priority-1 "which takes priority?" item and question are added. Unverifiable contradictions are dropped.
-4. **Model fallback.** `GEMINI_FALLBACK_MODELS` (comma-separated) is tried on 404/429/5xx. Timeouts don't retry, so latency stays bounded.
+4. **Model fallback.** `GEMINI_FALLBACK_MODELS` (comma-separated) is tried on 404/429/5xx, a timeout, or empty/cut-off JSON. The primary gets 60% of the 20 s budget, the backup the rest, so latency stays bounded. Production uses `gemini-3.1-flash-lite` as the backup (2-3 s); `gemini-3.5-flash` took 7-25 s and missed its share.
 
 Tests: `server/tests/merged.test.js` adds 6 tests for the ported parts. The full suite has 54 tests, all passing.
 
