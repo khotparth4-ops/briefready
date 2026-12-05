@@ -213,7 +213,7 @@ export function resolveModels(env = process.env, model) {
 
 // Overloaded / rate-limited / unknown model / hung: worth trying the next model.
 function isFallbackWorthy(err) {
-  if (err?.code === "GEMINI_TIMEOUT") return true;
+  if (err?.code === "GEMINI_TIMEOUT" || err?.code === "GEMINI_BAD_OUTPUT") return true;
   const status = Number(err?.status ?? err?.code);
   return status === 404 || status === 429 || status >= 500;
 }
@@ -254,8 +254,9 @@ export async function analyzeWithGemini(
         reject(err);
       }, ms);
     });
+    let response;
     try {
-      return await Promise.race([
+      response = await Promise.race([
         ai.models.generateContent({
           model: m,
           contents,
@@ -264,6 +265,8 @@ export async function analyzeWithGemini(
             responseMimeType: "application/json",
             responseSchema: geminiResponseJsonSchema,
             temperature: 0.1,
+            // A normal review is ~1-3k tokens; the model sometimes rambles to 8k+ and stalls.
+            maxOutputTokens: 6000,
             abortSignal: controller.signal,
           },
         }),
@@ -272,37 +275,34 @@ export async function analyzeWithGemini(
     } finally {
       clearTimeout(timerId);
     }
+    // Empty, cut-off or non-JSON output: let the next model try.
+    const badOutput = (msg) => Object.assign(new Error(msg), { code: "GEMINI_BAD_OUTPUT" });
+    const rawJson = response?.text;
+    if (typeof rawJson !== "string" || !rawJson.trim()) throw badOutput("Gemini returned an empty response.");
+    try {
+      return JSON.parse(rawJson);
+    } catch {
+      throw badOutput("Gemini returned invalid JSON.");
+    }
   }
 
   // The total stays within timeoutMs: a model with a backup behind it gets a share, the last gets the rest.
   const models = resolveModels(env, model);
-  let response;
+  let parsed;
   let lastErr;
-  for (let i = 0; i < models.length && !response; i++) {
+  for (let i = 0; i < models.length && !parsed; i++) {
     const remaining = deadline - Date.now();
     if (remaining <= 0) break;
     const isLast = i === models.length - 1;
     const budget = isLast ? remaining : Math.min(remaining, Math.ceil(timeoutMs * PRIMARY_BUDGET_SHARE));
     try {
-      response = await attempt(models[i], budget);
+      parsed = await attempt(models[i], budget);
     } catch (err) {
       lastErr = err;
       if (!isFallbackWorthy(err)) throw err;
     }
   }
-  if (!response) throw lastErr ?? Object.assign(new Error("Gemini request timed out."), { code: "GEMINI_TIMEOUT" });
-
-  const rawJson = response?.text;
-  if (typeof rawJson !== "string" || !rawJson.trim()) {
-    throw new Error("Gemini returned an empty response.");
-  }
-
-  let parsed;
-  try {
-    parsed = JSON.parse(rawJson);
-  } catch {
-    throw new Error("Gemini returned invalid JSON.");
-  }
+  if (!parsed) throw lastErr ?? Object.assign(new Error("Gemini request timed out."), { code: "GEMINI_TIMEOUT" });
 
   return llmRawResponseSchema.parse(parsed);
 }

@@ -70,6 +70,27 @@ describe("Ported from briefready-main", () => {
     assert.ok(Date.now() - t < 300, "within the total budget");
   });
 
+  it("cut-off or empty JSON from the primary falls back to the backup model", async () => {
+    const tried = [];
+    const client = {
+      models: {
+        generateContent: async ({ model }) => {
+          tried.push(model);
+          return { text: model === "m1" ? '{"projectType":"website","items":[{"cat' : OK_JSON };
+        },
+      },
+    };
+    const out = await analyzeWithGemini("hello", { env: ENV, client });
+    assert.deepEqual(tried, ["m1", "m2"]);
+    assert.equal(out.projectType, "website");
+
+    const empty = { models: { generateContent: async () => ({ text: "" }) } };
+    await assert.rejects(
+      analyzeWithGemini("hello", { env: { GEMINI_API_KEY: "k", GEMINI_MODEL: "m1" }, client: empty }),
+      (e) => e.code === "GEMINI_BAD_OUTPUT"
+    );
+  });
+
   it("with a single model, a hang still fails with GEMINI_TIMEOUT at the total budget", async () => {
     const client = { models: { generateContent: () => new Promise(() => {}) } };
     await assert.rejects(
