@@ -8,22 +8,22 @@
     "failedRuns": 0,
     "jsonFirstAttemptValidRate": 1,
     "extraction": {
-      "tp": 144,
-      "fp": 24,
-      "fn": 5,
-      "precision": 0.8571428571428571,
-      "recall": 0.9664429530201343,
-      "f1": 0.9085173501577286
+      "tp": 143,
+      "fp": 19,
+      "fn": 6,
+      "precision": 0.8827160493827161,
+      "recall": 0.959731543624161,
+      "f1": 0.9196141479099679
     },
     "extractionLenientRecall": 0.9865771812080537,
-    "classificationAccuracy": 0.9583333333333334,
+    "classificationAccuracy": 0.958041958041958,
     "confusion": {
-      "confirmed->confirmed": 117,
+      "confirmed->confirmed": 116,
       "unclear->confirmed": 4,
       "unclear->unclear": 21,
       "confirmed->unclear": 2
     },
-    "unsupportedConfirmedRate": 0.014814814814814815,
+    "unsupportedConfirmedRate": 0.015503875968992248,
     "assumptionTrapViolations": 0,
     "assumptionTrapTotal": 79,
     "rawQuoteFabricationRate": 0,
@@ -72,9 +72,9 @@
     },
     "context_probe": {
       "examples": 5,
-      "extractionF1": 0.8437499999999999,
-      "classificationAccuracy": 0.9629629629629629,
-      "unsupportedConfirmedRate": 0.03333333333333333,
+      "extractionF1": 0.8387096774193549,
+      "classificationAccuracy": 0.9615384615384616,
+      "unsupportedConfirmedRate": 0.03571428571428571,
       "missingF1": 0.5599999999999999,
       "contradictionRecall": null
     },
@@ -88,7 +88,7 @@
     },
     "detailed": {
       "examples": 6,
-      "extractionF1": 0.9245283018867925,
+      "extractionF1": 0.9607843137254902,
       "classificationAccuracy": 0.9387755102040817,
       "unsupportedConfirmedRate": 0,
       "missingF1": 0.24000000000000002,
@@ -120,7 +120,7 @@
     },
     "moderate": {
       "examples": 6,
-      "extractionF1": 0.8923076923076924,
+      "extractionF1": 0.90625,
       "classificationAccuracy": 0.9655172413793104,
       "unsupportedConfirmedRate": 0,
       "missingF1": 0.5777777777777778,
@@ -2452,11 +2452,11 @@
       "usage": [],
       "extraction": {
         "tp": 13,
-        "fp": 4,
+        "fp": 0,
         "fn": 0,
-        "precision": 0.7647058823529411,
+        "precision": 1,
         "recall": 1,
-        "f1": 0.8666666666666666
+        "f1": 1
       },
       "extractionLenientRecall": 1,
       "classification": {
@@ -2468,12 +2468,12 @@
         }
       },
       "unsupported": {
-        "predictedConfirmed": 16,
+        "predictedConfirmed": 12,
         "unsupported": 0
       },
       "trapHits": [],
       "quotes": {
-        "kept": 17,
+        "kept": 13,
         "rejected": 0
       },
       "missing": {
@@ -2508,7 +2508,7 @@
           },
           {
             "gold": "confirmed: Beta 1 June, release 1 July",
-            "pred": "rule-2 confirmed: Target date: 1 June",
+            "pred": "rule-2 confirmed: Target date: 1 June; Target date: 1 July",
             "statusOk": true
           },
           {
@@ -2518,7 +2518,7 @@
           },
           {
             "gold": "confirmed: iOS and Android with React Native (Expo)",
-            "pred": "rule-5 confirmed: Platform: iOS",
+            "pred": "rule-5 confirmed: Platform: iOS; Platform: Android; Built with React Native (Expo)",
             "statusOk": true
           },
           {
@@ -2553,7 +2553,7 @@
           },
           {
             "gold": "confirmed: No social features or payments",
-            "pred": "llm-11 confirmed: Social features out of scope",
+            "pred": "llm-11 confirmed: Social features out of scope; Payments out of scope",
             "statusOk": true
           },
           {
@@ -2567,12 +2567,7 @@
             "statusOk": false
           }
         ],
-        "falsePositives": [
-          "rule-3 confirmed: Target date: 1 July",
-          "rule-6 confirmed: Platform: Android",
-          "llm-3 confirmed: Built with React Native (Expo)",
-          "llm-12 confirmed: Payments out of scope"
-        ],
+        "falsePositives": [],
         "falseNegatives": [],
         "unsupportedConfirmed": [],
         "missingFp": [],
@@ -2600,11 +2595,11 @@
       "usage": [],
       "extraction": {
         "tp": 5,
-        "fp": 4,
+        "fp": 3,
         "fn": 0,
-        "precision": 0.5555555555555556,
+        "precision": 0.625,
         "recall": 1,
-        "f1": 0.7142857142857143
+        "f1": 0.7692307692307693
       },
       "extractionLenientRecall": 1,
       "classification": {
@@ -2615,12 +2610,12 @@
         }
       },
       "unsupported": {
-        "predictedConfirmed": 8,
+        "predictedConfirmed": 7,
         "unsupported": 0
       },
       "trapHits": [],
       "quotes": {
-        "kept": 9,
+        "kept": 8,
         "rejected": 0
       },
       "missing": {
@@ -2655,7 +2650,7 @@
           },
           {
             "gold": "confirmed: Android only, Kotlin and Jetpack Compose",
-            "pred": "rule-2 confirmed: Platform: Android",
+            "pred": "rule-2 confirmed: Platform: Android; Built with Kotlin and Jetpack Compose",
             "statusOk": true
           },
           {
@@ -2677,7 +2672,6 @@
         "falsePositives": [
           "rule-3 unclear: Vague term: \"simple\"",
           "llm-2 confirmed: Offline-first architecture",
-          "llm-4 confirmed: Built with Kotlin and Jetpack Compose",
           "llm-8 confirmed: Search functionality for notes"
         ],
         "falseNegatives": [],
@@ -2708,28 +2702,28 @@
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
-        "tp": 6,
+        "tp": 5,
         "fp": 1,
-        "fn": 0,
-        "precision": 0.8571428571428571,
-        "recall": 1,
-        "f1": 0.923076923076923
+        "fn": 1,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
       },
       "extractionLenientRecall": 1,
       "classification": {
-        "matched": 6,
-        "correct": 6,
+        "matched": 5,
+        "correct": 5,
         "confusion": {
-          "confirmed->confirmed": 6
+          "confirmed->confirmed": 5
         }
       },
       "unsupported": {
-        "predictedConfirmed": 6,
+        "predictedConfirmed": 5,
         "unsupported": 0
       },
       "trapHits": [],
       "quotes": {
-        "kept": 7,
+        "kept": 6,
         "rejected": 0
       },
       "missing": {
@@ -2778,20 +2772,17 @@
             "statusOk": true
           },
           {
-            "gold": "confirmed: Plain HTML and Tailwind",
-            "pred": "llm-5 confirmed: Plain HTML and Tailwind CSS",
-            "statusOk": true
-          },
-          {
             "gold": "confirmed: Deploy on GitHub Pages",
-            "pred": "llm-6 confirmed: Deploy on GitHub Pages",
+            "pred": "llm-5 confirmed: Plain HTML and Tailwind CSS; Deploy on GitHub Pages",
             "statusOk": true
           }
         ],
         "falsePositives": [
           "rule-1 unclear: Vague term: \"simple\""
         ],
-        "falseNegatives": [],
+        "falseNegatives": [
+          "confirmed: Plain HTML and Tailwind"
+        ],
         "unsupportedConfirmed": [],
         "missingFp": [
           "budget",

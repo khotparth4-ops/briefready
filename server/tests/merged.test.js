@@ -90,6 +90,25 @@ describe("Ported from briefready-main", () => {
     assert.ok(review.items.some((i) => i.status === "confirmed" && i.category === "budget"));
   });
 
+  it("groups platforms and dates from one sentence, but keeps features separate", () => {
+    const original = "Habit app for iOS and Android. Features: create habits, streaks. TestFlight beta by 1 June, store release 1 July.";
+    const llmResult = {
+      projectType: "mobile-app",
+      items: [
+        { category: "feature", status: "confirmed", summary: "Create habits", quote: "create habits", priority: 2 },
+        { category: "feature", status: "confirmed", summary: "Streaks", quote: "streaks", priority: 2 },
+      ],
+    };
+    const review = mergeReview({ original, rulesResult: runRulesEngine(original), llmResult, mode: "ai" });
+    const confirmed = (cat) => review.items.filter((i) => i.status === "confirmed" && i.category === cat);
+    assert.equal(confirmed("platform").length, 1);
+    assert.equal(confirmed("platform")[0].quote.text, "iOS and Android");
+    assert.equal(confirmed("deadline").length, 1);
+    assert.match(confirmed("deadline")[0].quote.text, /1 June.*1 July/);
+    assert.equal(confirmed("feature").length, 2, "features stay separate");
+    assert.ok(reviewSchema.safeParse(review).success);
+  });
+
   it("contradiction guard: verified sides stop being confirmed and a priority question is added", () => {
     const original = "Keep it very simple. We need 40 pages with booking, chat and payments.";
     const llmResult = {

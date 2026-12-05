@@ -9,11 +9,11 @@
     "jsonFirstAttemptValidRate": 1,
     "extraction": {
       "tp": 34,
-      "fp": 9,
+      "fp": 7,
       "fn": 115,
-      "precision": 0.7906976744186046,
+      "precision": 0.8292682926829268,
       "recall": 0.22818791946308725,
-      "f1": 0.3541666666666667
+      "f1": 0.35789473684210527
     },
     "extractionLenientRecall": 0.22818791946308725,
     "classificationAccuracy": 0.9705882352941176,
@@ -22,7 +22,7 @@
       "unclear->unclear": 7,
       "confirmed->unclear": 1
     },
-    "unsupportedConfirmedRate": 0.034482758620689655,
+    "unsupportedConfirmedRate": 0.037037037037037035,
     "assumptionTrapViolations": 0,
     "assumptionTrapTotal": 79,
     "rawQuoteFabricationRate": 0,
@@ -87,9 +87,9 @@
     },
     "detailed": {
       "examples": 6,
-      "extractionF1": 0.42857142857142855,
+      "extractionF1": 0.44117647058823534,
       "classificationAccuracy": 0.9333333333333333,
-      "unsupportedConfirmedRate": 0.058823529411764705,
+      "unsupportedConfirmedRate": 0.06666666666666667,
       "missingF1": 0.16666666666666666,
       "contradictionRecall": 0
     },
@@ -253,7 +253,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 2,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -549,7 +549,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1044,7 +1044,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1532,7 +1532,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2299,11 +2299,11 @@
       "usage": [],
       "extraction": {
         "tp": 5,
-        "fp": 2,
+        "fp": 0,
         "fn": 8,
-        "precision": 0.7142857142857143,
+        "precision": 1,
         "recall": 0.38461538461538464,
-        "f1": 0.5
+        "f1": 0.5555555555555556
       },
       "extractionLenientRecall": 0.38461538461538464,
       "classification": {
@@ -2315,12 +2315,12 @@
         }
       },
       "unsupported": {
-        "predictedConfirmed": 6,
+        "predictedConfirmed": 4,
         "unsupported": 0
       },
       "trapHits": [],
       "quotes": {
-        "kept": 7,
+        "kept": 5,
         "rejected": 0
       },
       "missing": {
@@ -2355,7 +2355,7 @@
           },
           {
             "gold": "confirmed: Beta 1 June, release 1 July",
-            "pred": "rule-2 confirmed: Target date: 1 June",
+            "pred": "rule-2 confirmed: Target date: 1 June; Target date: 1 July",
             "statusOk": true
           },
           {
@@ -2365,7 +2365,7 @@
           },
           {
             "gold": "confirmed: iOS and Android with React Native (Expo)",
-            "pred": "rule-5 confirmed: Platform: iOS",
+            "pred": "rule-5 confirmed: Platform: iOS; Platform: Android",
             "statusOk": true
           },
           {
@@ -2374,10 +2374,7 @@
             "statusOk": false
           }
         ],
-        "falsePositives": [
-          "rule-3 confirmed: Target date: 1 July",
-          "rule-6 confirmed: Platform: Android"
-        ],
+        "falsePositives": [],
         "falseNegatives": [
           "confirmed: Create habits",
           "confirmed: Daily check-ins",

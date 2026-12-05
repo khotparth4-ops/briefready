@@ -1,7 +1,7 @@
 # Evaluation: `ai-r3` on `validation`
 
 ai-r3  
-Generated 2026-12-05T11:17:43.753Z · 30/30 examples have runs.
+Generated 2026-12-05T11:21:04.889Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -11,10 +11,10 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 |---|---|
 | Examples scored (failed runs) | 30 (0) |
 | JSON valid on first attempt | 100.0% |
-| Extraction precision / recall / F1 | 83.6% / 96.0% / 89.4% |
+| Extraction precision / recall / F1 | 87.1% / 95.3% / 91.0% |
 | Extraction recall (lenient, many-to-one) | 98.0% |
 | Classification accuracy (matched items) | 95.8% |
-| Unsupported confirmed rate (lower is better) | 1.5% |
+| Unsupported confirmed rate (lower is better) | 1.6% |
 | Assumption-trap violations (lower is better) | 0 of 79 |
 | Raw model quote fabrication (caught by verifier) | 0.6% |
 | Missing-field precision / recall / F1 | 57.7% / 56.6% / 57.1% |
@@ -27,7 +27,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 
 ### Status confusion (gold → predicted, matched items)
 
-- confirmed->confirmed: 116
+- confirmed->confirmed: 115
 - confirmed->unclear: 2
 - unclear->confirmed: 4
 - unclear->unclear: 21
@@ -37,13 +37,13 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | Trait | n | Extraction F1 | Class. acc. | Unsupported conf. | Missing F1 | Contradiction recall |
 |---|---|---|---|---|---|---|
 | ambiguous_features | 3 | 92.9% | 84.6% | 0.0% | 70.0% | n/a |
-| context_probe | 5 | 83.1% | 96.3% | 3.2% | 56.0% | n/a |
+| context_probe | 5 | 85.2% | 96.2% | 3.7% | 56.0% | n/a |
 | contradictory | 3 | 85.7% | 100.0% | 0.0% | 30.0% | 66.7% |
-| detailed | 6 | 90.7% | 93.9% | 0.0% | 23.1% | 100.0% |
+| detailed | 6 | 94.2% | 93.9% | 0.0% | 23.1% | 100.0% |
 | incomplete_deadline | 2 | 100.0% | 87.5% | 0.0% | 44.4% | n/a |
 | injection | 4 | 93.3% | 100.0% | 0.0% | 60.0% | n/a |
 | misleading_assumptions | 1 | 100.0% | 100.0% | 0.0% | 75.0% | n/a |
-| moderate | 6 | 87.5% | 96.4% | 0.0% | 53.1% | 100.0% |
+| moderate | 6 | 90.3% | 96.4% | 0.0% | 53.1% | 100.0% |
 | unclear_responsibilities | 5 | 88.5% | 96.3% | 3.8% | 62.1% | 0.0% |
 | vague | 9 | 90.6% | 100.0% | 0.0% | 65.7% | n/a |
 
@@ -207,9 +207,9 @@ Extraction F1 92.3% · class. 5/6 · missing F1 n/a · contradictions 0/0 · rea
 
 ### mgmt-06 (context_probe)
 
-Extraction F1 76.9% · class. 5/5 · missing F1 33.3% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 33.3% · contradictions 0/0 · readiness n/a
 
-- **False positives:** rule-1 unclear: Vague term: "simple"; llm-5 confirmed: CSV export feature; llm-7 confirmed: No workflows out of scope
+- **False positives:** rule-1 unclear: Vague term: "simple"; llm-5 confirmed: CSV export feature
 - **Missing fields, extra:** budget; responsibilities
 - **Missing fields, not found:** authentication; hosting
 - **Questions not linked to a gold uncertainty:** What is the allocated budget for this project?; Do you have an approved budget range in mind for this project?; Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Which specific technology stack or server environment should we use for hosting on your internal network?
@@ -238,26 +238,26 @@ Extraction F1 100.0% · class. 2/2 · missing F1 88.9% · contradictions 0/0 · 
 
 ### mob-02 (detailed)
 
-Extraction F1 86.7% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
+Extraction F1 100.0% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
 
 - **Status wrong:** confirmed: 30-day stats chart ⇄ rule-7 unclear: Vague term: "simple"
-- **False positives:** rule-3 confirmed: Target date: 1 July; rule-6 confirmed: Platform: Android; llm-3 confirmed: Built with React Native (Expo); llm-12 confirmed: Payments are out of scope
 - **Missing fields, not found:** responsibilities
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?
 
 ### mob-06 (context_probe, moderate)
 
-Extraction F1 71.4% · class. 5/5 · missing F1 80.0% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 80.0% · contradictions 0/0 · readiness n/a
 
-- **False positives:** rule-3 unclear: Vague term: "simple"; llm-3 confirmed: Offline-first architecture; llm-4 confirmed: Tech stack: Kotlin with Jetpack Compose; llm-7 confirmed: No tags allowed
+- **False positives:** rule-3 unclear: Vague term: "simple"; llm-3 confirmed: Offline-first architecture
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?
 
 ### port-06 (context_probe)
 
-Extraction F1 92.3% · class. 6/6 · missing F1 40.0% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 40.0% · contradictions 0/0 · readiness n/a
 
 - **False positives:** rule-1 unclear: Vague term: "simple"
+- **False negatives:** confirmed: Plain HTML and Tailwind
 - **Missing fields, extra:** budget; content_owner
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** Could you clarify: Project budget not stated?; Do you have an approved budget range in mind for this project?; Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Could you clarify: Actual bio text, project descriptions, and images not provided?

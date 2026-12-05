@@ -1,7 +1,7 @@
 # Evaluation: `ai` on `validation`
 
 BriefReady-merged, Gemini (prompt v3 rules + injection boundary) merged with rules + contradiction guard  
-Generated 2026-12-05T10:50:54.771Z · 30/30 examples have runs.
+Generated 2026-12-05T11:21:04.573Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -11,10 +11,10 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 |---|---|---|
 | Examples scored (failed runs) | 30 (0) | 30 (0) |
 | JSON valid on first attempt | 100.0% | 100.0% |
-| Extraction precision / recall / F1 | 79.1% / 22.8% / 35.4% | 85.1% / 96.0% / 90.2% |
+| Extraction precision / recall / F1 | 82.9% / 22.8% / 35.8% | 89.3% / 95.3% / 92.2% |
 | Extraction recall (lenient, many-to-one) | 22.8% | 97.3% |
 | Classification accuracy (matched items) | 97.1% | 95.8% |
-| Unsupported confirmed rate (lower is better) | 3.4% | 0.7% |
+| Unsupported confirmed rate (lower is better) | 3.7% | 0.8% |
 | Assumption-trap violations (lower is better) | 0 of 79 | 0 of 79 |
 | Raw model quote fabrication (caught by verifier) | 0.0% | 0.0% |
 | Missing-field precision / recall / F1 | 25.5% / 55.6% / 34.9% | 58.4% / 52.5% / 55.3% |
@@ -27,7 +27,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 
 ### Status confusion (gold → predicted, matched items)
 
-- confirmed->confirmed: 118
+- confirmed->confirmed: 117
 - confirmed->unclear: 2
 - unclear->confirmed: 4
 - unclear->unclear: 19
@@ -37,14 +37,14 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | Trait | n | Extraction F1 | Class. acc. | Unsupported conf. | Missing F1 | Contradiction recall |
 |---|---|---|---|---|---|---|
 | ambiguous_features | 3 | 96.0% | 83.3% | 0.0% | 77.8% | n/a |
-| context_probe | 5 | 81.8% | 96.3% | 3.1% | 58.3% | n/a |
+| context_probe | 5 | 83.9% | 96.2% | 3.6% | 58.3% | n/a |
 | contradictory | 3 | 88.9% | 100.0% | 0.0% | 33.3% | 66.7% |
-| detailed | 6 | 92.7% | 94.1% | 0.0% | 26.1% | 100.0% |
+| detailed | 6 | 98.1% | 94.1% | 0.0% | 26.1% | 100.0% |
 | incomplete_deadline | 2 | 93.3% | 85.7% | 0.0% | 44.4% | n/a |
 | injection | 4 | 93.3% | 100.0% | 0.0% | 57.1% | n/a |
 | misleading_assumptions | 1 | 100.0% | 100.0% | 0.0% | 85.7% | n/a |
-| moderate | 6 | 87.5% | 96.4% | 0.0% | 56.5% | 100.0% |
-| unclear_responsibilities | 5 | 91.8% | 96.4% | 0.0% | 58.1% | 0.0% |
+| moderate | 6 | 88.9% | 96.4% | 0.0% | 56.5% | 100.0% |
+| unclear_responsibilities | 5 | 93.3% | 96.4% | 0.0% | 58.1% | 0.0% |
 | vague | 9 | 89.8% | 100.0% | 0.0% | 59.7% | n/a |
 
 ## Per-example details
@@ -196,19 +196,18 @@ Extraction F1 100.0% · class. 3/4 · missing F1 66.7% · contradictions 0/0 · 
 
 ### free-09 (context_probe, detailed)
 
-Extraction F1 85.7% · class. 5/6 · missing F1 n/a · contradictions 0/0 · readiness n/a
+Extraction F1 92.3% · class. 5/6 · missing F1 n/a · contradictions 0/0 · readiness n/a
 
 - **Status wrong:** confirmed: By next Monday ⇄ llm-7 unclear: Unclear deadline: "by next Monday"
-- **False positives:** llm-3 confirmed: No GUI required
 - **False negatives:** confirmed: Filename format YYYY-MM-DD_HHMMSS.jpg
 - **Missing fields, not found:** feature_details
 - **Questions not linked to a gold uncertainty:** Could you clarify: Unclear deadline: "by next Monday"?
 
 ### mgmt-06 (context_probe)
 
-Extraction F1 76.9% · class. 5/5 · missing F1 33.3% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 33.3% · contradictions 0/0 · readiness n/a
 
-- **False positives:** rule-1 unclear: Vague term: "simple"; llm-5 confirmed: CSV export functionality; llm-7 confirmed: No workflows
+- **False positives:** rule-1 unclear: Vague term: "simple"; llm-5 confirmed: CSV export functionality
 - **Missing fields, extra:** budget; platform
 - **Missing fields, not found:** authentication; hosting
 - **Questions not linked to a gold uncertainty:** Could you clarify: Budget not specified?; Do you have an approved budget range in mind for this project?; Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Could you clarify: Technology stack or hosting environment not specified?
@@ -237,27 +236,27 @@ Extraction F1 100.0% · class. 2/2 · missing F1 66.7% · contradictions 0/0 · 
 
 ### mob-02 (detailed)
 
-Extraction F1 86.7% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
+Extraction F1 100.0% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
 
 - **Status wrong:** confirmed: 30-day stats chart ⇄ rule-7 unclear: Vague term: "simple"
-- **False positives:** rule-3 confirmed: Target date: 1 July; rule-6 confirmed: Platform: Android; llm-3 confirmed: Built with React Native (Expo); llm-12 confirmed: Payments are out of scope
 - **Missing fields, not found:** responsibilities
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?
 
 ### mob-06 (context_probe, moderate)
 
-Extraction F1 71.4% · class. 5/5 · missing F1 66.7% · contradictions 0/0 · readiness n/a
+Extraction F1 76.9% · class. 5/5 · missing F1 66.7% · contradictions 0/0 · readiness n/a
 
-- **False positives:** rule-3 unclear: Vague term: "simple"; llm-3 confirmed: Offline-first architecture; llm-4 confirmed: Kotlin with Jetpack Compose; llm-7 confirmed: No tags allowed
+- **False positives:** rule-3 unclear: Vague term: "simple"; llm-3 confirmed: Offline-first architecture; llm-4 confirmed: Kotlin with Jetpack Compose
 - **Missing fields, extra:** responsibilities
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you provide the Google Cloud API credentials for Google Drive sync, or should we create them?
 
 ### port-06 (context_probe)
 
-Extraction F1 92.3% · class. 6/6 · missing F1 40.0% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 40.0% · contradictions 0/0 · readiness n/a
 
 - **False positives:** rule-1 unclear: Vague term: "simple"
+- **False negatives:** confirmed: Plain HTML and Tailwind
 - **Missing fields, extra:** budget; content_owner
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** What is your budget for this portfolio project?; Do you have an approved budget range in mind for this project?; Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you provide the exact bio text, project descriptions, and images/icons, or should we write/source placeholders?
@@ -285,9 +284,8 @@ Extraction F1 100.0% · class. 5/5 · missing F1 50.0% · contradictions 0/0 · 
 
 ### saas-09 (detailed, unclear_responsibilities)
 
-Extraction F1 94.1% · class. 8/8 · missing F1 40.0% · contradictions 0/0 · readiness n/a
+Extraction F1 100.0% · class. 8/8 · missing F1 40.0% · contradictions 0/0 · readiness n/a
 
-- **False positives:** llm-7 confirmed: Node backend
 - **Missing fields, extra:** other
 - **Missing fields, not found:** hosting; design_direction
 - **Questions not linked to a gold uncertainty:** Where should the React frontend and Node backend be hosted (e.g., AWS, Vercel, DigitalOcean)?

@@ -1,7 +1,7 @@
 # Evaluation: `ai-r2` on `validation`
 
 ai-r2  
-Generated 2026-12-05T11:17:43.602Z · 30/30 examples have runs.
+Generated 2026-12-05T11:21:04.739Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -11,10 +11,10 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 |---|---|
 | Examples scored (failed runs) | 30 (0) |
 | JSON valid on first attempt | 100.0% |
-| Extraction precision / recall / F1 | 85.7% / 96.6% / 90.9% |
+| Extraction precision / recall / F1 | 88.3% / 96.0% / 92.0% |
 | Extraction recall (lenient, many-to-one) | 98.7% |
 | Classification accuracy (matched items) | 95.8% |
-| Unsupported confirmed rate (lower is better) | 1.5% |
+| Unsupported confirmed rate (lower is better) | 1.6% |
 | Assumption-trap violations (lower is better) | 0 of 79 |
 | Raw model quote fabrication (caught by verifier) | 0.0% |
 | Missing-field precision / recall / F1 | 60.7% / 54.5% / 57.4% |
@@ -27,7 +27,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 
 ### Status confusion (gold → predicted, matched items)
 
-- confirmed->confirmed: 117
+- confirmed->confirmed: 116
 - confirmed->unclear: 2
 - unclear->confirmed: 4
 - unclear->unclear: 21
@@ -37,13 +37,13 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | Trait | n | Extraction F1 | Class. acc. | Unsupported conf. | Missing F1 | Contradiction recall |
 |---|---|---|---|---|---|---|
 | ambiguous_features | 3 | 100.0% | 84.6% | 0.0% | 73.7% | n/a |
-| context_probe | 5 | 84.4% | 96.3% | 3.3% | 56.0% | n/a |
+| context_probe | 5 | 83.9% | 96.2% | 3.6% | 56.0% | n/a |
 | contradictory | 3 | 88.9% | 100.0% | 0.0% | 35.3% | 66.7% |
-| detailed | 6 | 92.5% | 93.9% | 0.0% | 24.0% | 100.0% |
+| detailed | 6 | 96.1% | 93.9% | 0.0% | 24.0% | 100.0% |
 | incomplete_deadline | 2 | 100.0% | 87.5% | 0.0% | 66.7% | n/a |
 | injection | 4 | 90.3% | 100.0% | 0.0% | 69.0% | n/a |
 | misleading_assumptions | 1 | 100.0% | 100.0% | 0.0% | 75.0% | n/a |
-| moderate | 6 | 89.2% | 96.6% | 0.0% | 57.8% | 100.0% |
+| moderate | 6 | 90.6% | 96.6% | 0.0% | 57.8% | 100.0% |
 | unclear_responsibilities | 5 | 90.0% | 96.3% | 4.0% | 62.1% | 0.0% |
 | vague | 9 | 94.1% | 100.0% | 0.0% | 60.6% | n/a |
 
@@ -236,27 +236,27 @@ Extraction F1 100.0% · class. 2/2 · missing F1 75.0% · contradictions 0/0 · 
 
 ### mob-02 (detailed)
 
-Extraction F1 86.7% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
+Extraction F1 100.0% · class. 12/13 · missing F1 66.7% · contradictions 0/0 · readiness n/a
 
 - **Status wrong:** confirmed: 30-day stats chart ⇄ rule-7 unclear: Vague term: "simple"
-- **False positives:** rule-3 confirmed: Target date: 1 July; rule-6 confirmed: Platform: Android; llm-3 confirmed: Built with React Native (Expo); llm-12 confirmed: Payments out of scope
 - **Missing fields, not found:** responsibilities
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?
 
 ### mob-06 (context_probe, moderate)
 
-Extraction F1 71.4% · class. 5/5 · missing F1 66.7% · contradictions 0/0 · readiness n/a
+Extraction F1 76.9% · class. 5/5 · missing F1 66.7% · contradictions 0/0 · readiness n/a
 
-- **False positives:** rule-3 unclear: Vague term: "simple"; llm-2 confirmed: Offline-first architecture; llm-4 confirmed: Built with Kotlin and Jetpack Compose; llm-8 confirmed: Search functionality for notes
+- **False positives:** rule-3 unclear: Vague term: "simple"; llm-2 confirmed: Offline-first architecture; llm-8 confirmed: Search functionality for notes
 - **Missing fields, extra:** acceptance_criteria
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you provide Google API credentials and OAuth client configuration, or should we set them up under a new developer account?
 
 ### port-06 (context_probe)
 
-Extraction F1 92.3% · class. 6/6 · missing F1 40.0% · contradictions 0/0 · readiness n/a
+Extraction F1 83.3% · class. 5/5 · missing F1 40.0% · contradictions 0/0 · readiness n/a
 
 - **False positives:** rule-1 unclear: Vague term: "simple"
+- **False negatives:** confirmed: Plain HTML and Tailwind
 - **Missing fields, extra:** budget; content_owner
 - **Missing fields, not found:** design_direction
 - **Questions not linked to a gold uncertainty:** What is your expected budget for this portfolio build?; Do you have an approved budget range in mind for this project?; Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you be writing all the bio text and providing project descriptions/images yourself?

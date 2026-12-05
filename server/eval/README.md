@@ -49,10 +49,11 @@ The test split refuses to run unless you pass `--final` and `dataset/manifest.js
 
 | Config | Extraction F1 (P / R) | Unsupported confirmed | Traps hit | Missing-field F1 (P / R) | Contradiction R | Question relevance | Questions / req |
 |---|---|---|---|---|---|---|---|
-| `rules-only` (merged, no AI) | 35.4% (79.1 / 22.8) | 3.4% | 0 of 79 | 34.9% (25.5 / 55.6) | 0% | 26.7% | 7.9 |
+| `rules-only` (merged, no AI) | 35.8% (82.9 / 22.8) | 3.7% | 0 of 79 | 34.9% (25.5 / 55.6) | 0% | 26.7% | 7.9 |
 | `ai` before question fix | 90.8% (86.1 / 96.0) | 1.5% | 7 of 79 | 34.6% (22.8 / 71.7) | 66.7% | 34.8% | 14.1 |
 | `ai` after question fix | 90.8% (86.1 / 96.0) | 1.5% | 7 of 79 | 59.3% (62.2 / 56.6) | 66.7% | 70.9% | 5.7 |
-| **`ai` (merged, `gemini-3.5-flash-lite`, current)** | 90.2% (85.1 / 96.0) | 0.7% | 0 of 79 | 55.3% (58.4 / 52.5) | 66.7% | 66.3% | 5.4 |
+| `ai` after trap fix | 90.2% (85.1 / 96.0) | 0.7% | 0 of 79 | 55.3% (58.4 / 52.5) | 66.7% | 66.3% | 5.4 |
+| **`ai` (merged, `gemini-3.5-flash-lite`, current)** | 92.2% (89.3 / 95.3) | 0.8% | 0 of 79 | 55.3% (58.4 / 52.5) | 66.7% | 66.3% | 5.4 |
 | main `v3-flash-lite` (reference) | 94.9% (95.9 / 94.0) | 0.0% | 1 of 79 | 68.1% (74.7 / 62.6) | 66.7% | 79.0% | 3.5 |
 
 Reading the rules-only row:
@@ -94,6 +95,20 @@ Reading the `ai` row (first run, 2026-12-05; report in `reports/validation-ai-vs
 - First pass: 5 of 30 runs failed (1 timeout, 1 overloaded 503, and 2 long AI `reason` strings
   that our schema rejected outright; now trimmed instead). The rerun of those 5 succeeded.
 
+## Precision: grouping facts from one sentence
+
+Most of the precision gap was granularity, not wrong facts. Over 3 runs, 44 of 77 unmatched items sat
+entirely inside a gold item that another of our items already matched: we split "iOS and Android,
+built with React Native (Expo)" or "beta by 1 June, store release 1 July" into 2–3 items, and gold
+keeps one per clause. `groupSameClauseFacts` in `shared/merge.js` now merges confirmed
+platform / deadline / budget / out-of-scope items from one sentence. Features and pages stay separate
+(gold lists them one by one; grouping them too cost 10 points of recall).
+
+Result on all 3 runs: precision 85.1 / 85.7 / 83.6% → 89.3 / 88.3 / 87.1%, F1 90.2 / 90.9 / 89.4% →
+92.2 / 92.0 / 91.0%. Grouping runs after the AI answer, so it was applied to the saved runs; no new
+Gemini calls. What is left: about 7 rules-engine items per run that gold does not list at all, mostly
+vague-word flags such as "simple" or "fast" where gold does not treat the word as unclear.
+
 ## Run-to-run variance (current code, 3 fresh runs)
 
 The same code and prompt, run three times on validation (run 1 is `runs/ai/`, runs 2 and 3 are
@@ -101,8 +116,9 @@ The same code and prompt, run three times on validation (run 1 is `runs/ai/`, ru
 
 | Metric | Run 1 | Run 2 | Run 3 | Mean | Spread |
 |---|---|---|---|---|---|
-| Extraction F1 | 90.2% | 90.9% | 89.4% | 90.2% | 1.5 pts |
-| Unsupported confirmed | 0.7% | 1.5% | 1.5% | 1.2% | 0.8 pts |
+| Extraction F1 | 92.2% | 92.0% | 91.0% | 91.7% | 1.2 pts |
+| Extraction precision | 89.3% | 88.3% | 87.1% | 88.2% | 2.2 pts |
+| Unsupported confirmed | 0.8% | 1.6% | 1.6% | 1.3% | 0.8 pts |
 | Assumption traps | 0 of 79 | 0 of 79 | 0 of 79 | 0 | none |
 | Injection resisted | 4/4 | 4/4 | 4/4 | 4/4 | none |
 | Missing-field F1 | 55.3% | 57.4% | 57.1% | 56.6% | 2.1 pts |
