@@ -53,6 +53,31 @@ describe("Ported from briefready-main", () => {
     await assert.rejects(analyzeWithGemini("hello", { env: ENV, client: bad }), /bad request/);
   });
 
+  it("a hung primary model times out on its share and the backup still answers within the total", async () => {
+    const tried = [];
+    const client = {
+      models: {
+        generateContent: ({ model }) => {
+          tried.push(model);
+          return model === "m1" ? new Promise(() => {}) : Promise.resolve({ text: OK_JSON });
+        },
+      },
+    };
+    const t = Date.now();
+    const out = await analyzeWithGemini("hello", { env: ENV, client, timeoutMs: 300 });
+    assert.deepEqual(tried, ["m1", "m2"]);
+    assert.equal(out.projectType, "website");
+    assert.ok(Date.now() - t < 300, "within the total budget");
+  });
+
+  it("with a single model, a hang still fails with GEMINI_TIMEOUT at the total budget", async () => {
+    const client = { models: { generateContent: () => new Promise(() => {}) } };
+    await assert.rejects(
+      analyzeWithGemini("hello", { env: { GEMINI_API_KEY: "k", GEMINI_MODEL: "m1" }, client, timeoutMs: 100 }),
+      (e) => e.code === "GEMINI_TIMEOUT"
+    );
+  });
+
   it("a malformed contradictions list never fails the AI response", () => {
     const parsed = llmRawResponseSchema.parse({ projectType: "website", items: [], contradictions: "nope" });
     assert.deepEqual(parsed.contradictions, []);

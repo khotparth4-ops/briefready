@@ -211,12 +211,16 @@ export function resolveModels(env = process.env, model) {
   return [...new Set([primary, ...extra])];
 }
 
-// Overloaded / rate-limited / unknown model: worth trying the next model. Timeouts are not
-// retried so total latency stays bounded by the caller's timeout.
+// Overloaded / rate-limited / unknown model / hung: worth trying the next model.
 function isFallbackWorthy(err) {
+  if (err?.code === "GEMINI_TIMEOUT") return true;
   const status = Number(err?.status ?? err?.code);
   return status === 404 || status === 429 || status >= 500;
 }
+
+// Share of the total budget a model gets when another model is still waiting behind it.
+// Eval latency: median 4.2 s, p90 7.1 s, so 60% of 20 s (12 s) rarely cuts off a healthy call.
+const PRIMARY_BUDGET_SHARE = 0.6;
 
 /**
  * Calls Google Gemini on the backend with a strict timeout and returns validated
@@ -236,23 +240,23 @@ export async function analyzeWithGemini(
 
   const ai = client || new GoogleGenAI({ apiKey });
   const contents = buildUserPrompt(textForModel);
-  const controller = new AbortController();
+  const deadline = Date.now() + timeoutMs;
 
-  let timerId;
-  const timeoutPromise = new Promise((_, reject) => {
-    timerId = setTimeout(() => {
-      controller.abort();
-      const err = new Error(`Gemini request timed out after ${timeoutMs}ms.`);
-      err.code = "GEMINI_TIMEOUT";
-      reject(err);
-    }, timeoutMs);
-  });
-
-  async function callModels() {
-    let lastErr;
-    for (const m of resolveModels(env, model)) {
-      try {
-        return await ai.models.generateContent({
+  // One model call, aborted and rejected with GEMINI_TIMEOUT after ms.
+  async function attempt(m, ms) {
+    const controller = new AbortController();
+    let timerId;
+    const timeout = new Promise((_, reject) => {
+      timerId = setTimeout(() => {
+        controller.abort();
+        const err = new Error(`Gemini request timed out after ${ms}ms.`);
+        err.code = "GEMINI_TIMEOUT";
+        reject(err);
+      }, ms);
+    });
+    try {
+      return await Promise.race([
+        ai.models.generateContent({
           model: m,
           contents,
           config: {
@@ -262,34 +266,43 @@ export async function analyzeWithGemini(
             temperature: 0.1,
             abortSignal: controller.signal,
           },
-        });
-      } catch (err) {
-        lastErr = err;
-        if (controller.signal.aborted || !isFallbackWorthy(err)) throw err;
-      }
-    }
-    throw lastErr;
-  }
-
-  try {
-    const response = await Promise.race([callModels(), timeoutPromise]);
-
-    const rawJson = response?.text;
-    if (typeof rawJson !== "string" || !rawJson.trim()) {
-      throw new Error("Gemini returned an empty response.");
-    }
-
-    let parsed;
-    try {
-      parsed = JSON.parse(rawJson);
-    } catch {
-      throw new Error("Gemini returned invalid JSON.");
-    }
-
-    return llmRawResponseSchema.parse(parsed);
-  } finally {
-    if (timerId !== undefined) {
+        }),
+        timeout,
+      ]);
+    } finally {
       clearTimeout(timerId);
     }
   }
+
+  // The total stays within timeoutMs: a model with a backup behind it gets a share, the last gets the rest.
+  const models = resolveModels(env, model);
+  let response;
+  let lastErr;
+  for (let i = 0; i < models.length && !response; i++) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    const isLast = i === models.length - 1;
+    const budget = isLast ? remaining : Math.min(remaining, Math.ceil(timeoutMs * PRIMARY_BUDGET_SHARE));
+    try {
+      response = await attempt(models[i], budget);
+    } catch (err) {
+      lastErr = err;
+      if (!isFallbackWorthy(err)) throw err;
+    }
+  }
+  if (!response) throw lastErr ?? Object.assign(new Error("Gemini request timed out."), { code: "GEMINI_TIMEOUT" });
+
+  const rawJson = response?.text;
+  if (typeof rawJson !== "string" || !rawJson.trim()) {
+    throw new Error("Gemini returned an empty response.");
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    throw new Error("Gemini returned invalid JSON.");
+  }
+
+  return llmRawResponseSchema.parse(parsed);
 }

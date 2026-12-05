@@ -16,7 +16,7 @@ BriefReady turns a messy client project request (WhatsApp message or email, in E
    - Scope & Payment Red-Flag Detector (11 English/Hinglish patterns with copyable polite counter-replies).
    - Deterministic Clarity Score (0–100), clickable Decision Heatmap, Mon–Sat Holiday Deadline Reality Check, and Markdown + WhatsApp plain-text (`*bold*`) multi-tone (`Friendly` / `Formal` / `Hinglish`) exports.
 
-4. **Hardened AI layer (merged from briefready-main):** the request is sent between random, unguessable boundary markers (prompt-injection defence); the prompt follows the evaluation-driven v3 rules; AI-reported **contradictions** are verified quote-for-quote and hold both sides out of the brief with a "which takes priority?" question; `GEMINI_FALLBACK_MODELS` is tried when the primary model is overloaded. See [DEBATE.md](DEBATE.md). Measured against a 120-request gold dataset: [server/eval/README.md](server/eval/README.md).
+4. **Hardened AI layer (merged from briefready-main):** the request is sent between random, unguessable boundary markers (prompt-injection defence); the prompt follows the evaluation-driven v3 rules; AI-reported **contradictions** are verified quote-for-quote and hold both sides out of the brief with a "which takes priority?" question; `GEMINI_FALLBACK_MODELS` is tried when the primary model is overloaded or hangs (the primary gets 60% of the 20 s budget, the backup the rest). See [DEBATE.md](DEBATE.md). Measured against a 120-request gold dataset: [server/eval/README.md](server/eval/README.md).
 
 ---
 
