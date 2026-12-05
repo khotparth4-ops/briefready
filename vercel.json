@@ -1,12 +1,12 @@
 {
-  "buildCommand": "npm --prefix client install && npm --prefix client run build",
+  "buildCommand": "npm --prefix client install && npm --prefix client run build && node -e \"require('fs').renameSync('client/dist/index.html','client/dist/app.html')\"",
   "outputDirectory": "client/dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/", "destination": "/welcome.html" },
     { "source": "/login", "destination": "/login.html" },
-    { "source": "/app", "destination": "/index.html" },
-    { "source": "/app/(.*)", "destination": "/index.html" }
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/app/(.*)", "destination": "/app.html" }
   ],
   "headers": [
     {
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/(app|app/.*|index.html|assets/.*)",
+      "source": "/(app|app/.*|app.html|assets/.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
