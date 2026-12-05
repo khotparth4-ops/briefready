@@ -58,7 +58,7 @@ export default function Header({ review, health, onStartNew }) {
   return (
     <header className="border-b border-[#E5E2DC] bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <a href="/" className="flex min-w-0 items-center gap-2.5 rounded-lg" aria-label="BriefReady home">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-white">
             <FileCheck2 className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -70,10 +70,16 @@ export default function Header({ review, health, onStartNew }) {
               Evidence-backed project brief review — zero invented facts
             </p>
           </div>
-        </div>
+        </a>
 
         <div className="flex flex-wrap items-center gap-2">
           {renderModeBadge()}
+          <a
+            href="/login"
+            className="rounded-lg px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 hover:text-stone-900"
+          >
+            Sign in
+          </a>
           <button
             type="button"
             onClick={onStartNew}
