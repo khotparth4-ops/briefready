@@ -215,7 +215,9 @@ export async function handleAnalyzeRequest(rawBody, options = {}) {
       (err && typeof err.name === "string" && err.name) ||
       "AI_ERROR";
     if (logger && typeof logger.error === "function") {
-      logger.error("AI analyze failed, falling back to rules-only:", safeTag);
+      // Status is a number only (e.g. 400 bad key, 403 key restricted, 429 quota), never message text.
+      const status = Number.isInteger(err?.status) ? err.status : "";
+      logger.error("AI analyze failed, falling back to rules-only:", safeTag, status);
     }
 
     return safeReviewResponse(runRulesOnlyReview(text), FALLBACK_REASON, logger);
