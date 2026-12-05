@@ -183,7 +183,8 @@ export function buildDecisionHeatmap(review) {
       return {
         key: dec.key,
         label: dec.label,
-        status: covering.status,
+        // A confirmed constraint is the client ruling it out, not asking for it.
+        status: covering.status === 'confirmed' && covering.category === 'constraint' ? 'out of scope' : covering.status,
         itemId: covering.id,
       };
     }

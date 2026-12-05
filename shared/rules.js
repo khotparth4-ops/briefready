@@ -545,6 +545,35 @@ export function runRulesEngine(text) {
     });
   }
 
+  // 8b. Explicit exclusions ("Out of scope: payments", "we don't need a blog", "login nahi chahiye")
+  // become confirmed out-of-scope items, so the template does not ask about what the client ruled out.
+  // A bare "no X" is left out on purpose: "no idea", "no more than 5 pages" are not exclusions.
+  const exclusionRe =
+    /\b(?:out\s+of\s+scope|not\s+in\s+scope|not\s+included|(?:we\s+)?(?:don'?t|do\s+not)\s+(?:need|want)|no\s+need\s+for)\b\s*[:\-–]?\s*[^.!?\n]+|[^.!?\n,]+\bnahi\s+chahiye\b/gi;
+  let exm;
+  while ((exm = exclusionRe.exec(safeText)) !== null) {
+    const raw = exm[0];
+    const lead = raw.length - raw.trimStart().length;
+    const text = raw.trim();
+    const start = exm.index + lead;
+    const end = start + text.length;
+    // What the client ruled out is not also a request ("Login nahi chahiye" is not "Page: Login").
+    for (let i = items.length - 1; i >= 0; i--) {
+      const q = items[i].quote;
+      if (items[i].status === 'confirmed' && q && q.start >= start && q.end <= end) items.splice(i, 1);
+    }
+    items.push({
+      id: nextId(),
+      category: 'constraint',
+      status: 'confirmed',
+      summary: (/^out\s+of\s+scope/i.test(text) ? text : `Out of scope: ${text}`).slice(0, 300),
+      quote: { text, start, end: start + text.length },
+      priority: 2,
+      source: 'rules',
+      verified: true,
+    });
+  }
+
   // 9. Vague terms become Unclear review items if not already covered at that offset.
   // One item per word: "ASAP ... asap" is one open question (all spans stay highlighted via vagueTerms).
   const seenTerms = new Set();

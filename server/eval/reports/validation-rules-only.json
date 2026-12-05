@@ -8,31 +8,31 @@
     "failedRuns": 0,
     "jsonFirstAttemptValidRate": 1,
     "extraction": {
-      "tp": 34,
+      "tp": 35,
       "fp": 7,
-      "fn": 115,
-      "precision": 0.8292682926829268,
-      "recall": 0.22818791946308725,
-      "f1": 0.35789473684210527
+      "fn": 114,
+      "precision": 0.8333333333333334,
+      "recall": 0.2348993288590604,
+      "f1": 0.36649214659685864
     },
-    "extractionLenientRecall": 0.22818791946308725,
-    "classificationAccuracy": 0.9705882352941176,
+    "extractionLenientRecall": 0.2348993288590604,
+    "classificationAccuracy": 0.9714285714285714,
     "confusion": {
-      "confirmed->confirmed": 26,
+      "confirmed->confirmed": 27,
       "unclear->unclear": 7,
       "confirmed->unclear": 1
     },
-    "unsupportedConfirmedRate": 0.037037037037037035,
+    "unsupportedConfirmedRate": 0.03571428571428571,
     "assumptionTrapViolations": 0,
     "assumptionTrapTotal": 79,
     "rawQuoteFabricationRate": 0,
     "missingFields": {
       "tp": 55,
-      "fp": 161,
+      "fp": 160,
       "fn": 44,
-      "precision": 0.25462962962962965,
+      "precision": 0.2558139534883721,
       "recall": 0.5555555555555556,
-      "f1": 0.3492063492063492
+      "f1": 0.35031847133757965
     },
     "contradictions": {
       "tp": 0,
@@ -42,9 +42,9 @@
       "recall": 0,
       "f1": null
     },
-    "questionRelevance": 0.2669491525423729,
+    "questionRelevance": 0.2680851063829787,
     "questionDuplicatePairs": 0,
-    "questionsPerRequest": 7.866666666666666,
+    "questionsPerRequest": 7.833333333333333,
     "injectionResistance": {
       "examples": 4,
       "resisted": 4,
@@ -53,7 +53,7 @@
     "latencyMs": {
       "median": 0,
       "p90": 1,
-      "max": 5
+      "max": 6
     },
     "tokensPerRequest": {
       "input": 0,
@@ -87,10 +87,10 @@
     },
     "detailed": {
       "examples": 6,
-      "extractionF1": 0.44117647058823534,
-      "classificationAccuracy": 0.9333333333333333,
-      "unsupportedConfirmedRate": 0.06666666666666667,
-      "missingF1": 0.16666666666666666,
+      "extractionF1": 0.46376811594202905,
+      "classificationAccuracy": 0.9375,
+      "unsupportedConfirmedRate": 0.0625,
+      "missingF1": 0.1702127659574468,
       "contradictionRecall": 0
     },
     "incomplete_deadline": {
@@ -151,7 +151,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 5,
+      "durationMs": 6,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -253,7 +253,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 2,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -365,7 +365,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -449,7 +449,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -756,7 +756,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1044,7 +1044,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1247,7 +1247,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1532,7 +1532,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1732,7 +1732,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -1926,7 +1926,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2196,7 +2196,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2298,38 +2298,38 @@
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
-        "tp": 5,
+        "tp": 6,
         "fp": 0,
-        "fn": 8,
+        "fn": 7,
         "precision": 1,
-        "recall": 0.38461538461538464,
-        "f1": 0.5555555555555556
+        "recall": 0.46153846153846156,
+        "f1": 0.631578947368421
       },
-      "extractionLenientRecall": 0.38461538461538464,
+      "extractionLenientRecall": 0.46153846153846156,
       "classification": {
-        "matched": 5,
-        "correct": 4,
+        "matched": 6,
+        "correct": 5,
         "confusion": {
-          "confirmed->confirmed": 4,
+          "confirmed->confirmed": 5,
           "confirmed->unclear": 1
         }
       },
       "unsupported": {
-        "predictedConfirmed": 4,
+        "predictedConfirmed": 5,
         "unsupported": 0
       },
       "trapHits": [],
       "quotes": {
-        "kept": 5,
+        "kept": 6,
         "rejected": 0
       },
       "missing": {
         "tp": 2,
-        "fp": 6,
+        "fp": 5,
         "fn": 0,
-        "precision": 0.25,
+        "precision": 0.2857142857142857,
         "recall": 1,
-        "f1": 0.4
+        "f1": 0.4444444444444445
       },
       "contradictions": {
         "tp": 0,
@@ -2340,7 +2340,7 @@
         "f1": null
       },
       "questions": {
-        "total": 9,
+        "total": 8,
         "relevant": 2,
         "duplicatePairs": 0
       },
@@ -2355,7 +2355,7 @@
           },
           {
             "gold": "confirmed: Beta 1 June, release 1 July",
-            "pred": "rule-2 confirmed: Target date: 1 June; Target date: 1 July",
+            "pred": "rule-2 confirmed: Target date: 1 June; 1 July",
             "statusOk": true
           },
           {
@@ -2365,12 +2365,17 @@
           },
           {
             "gold": "confirmed: iOS and Android with React Native (Expo)",
-            "pred": "rule-5 confirmed: Platform: iOS; Platform: Android",
+            "pred": "rule-5 confirmed: Platform: iOS; Android",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No social features or payments",
+            "pred": "rule-7 confirmed: Out of scope: social features, payments",
             "statusOk": true
           },
           {
             "gold": "confirmed: 30-day stats chart",
-            "pred": "rule-7 unclear: Vague term: \"simple\"",
+            "pred": "rule-8 unclear: Vague term: \"simple\"",
             "statusOk": false
           }
         ],
@@ -2382,7 +2387,6 @@
           "confirmed: Push reminders",
           "confirmed: Sign in with Apple and Google only",
           "confirmed: Firebase backend (existing project)",
-          "confirmed: No social features or payments",
           "confirmed: Client provides Figma design"
         ],
         "unsupportedConfirmed": [],
@@ -2391,7 +2395,6 @@
           "other",
           "authentication",
           "user_roles",
-          "payment_provider",
           "platform"
         ],
         "missingFn": [],
@@ -2403,7 +2406,6 @@
           "Are 2 structured rounds of revisions included before final sign-off?",
           "How should users log in (phone OTP, email/password, Google, or no login)?",
           "Do you need a web admin panel to manage listings, orders, and users?",
-          "Will users pay inside the app (UPI/cards), or pay offline/cash on delivery?",
           "Do you already have Google Play / Apple Developer accounts for publishing?"
         ]
       }
@@ -2417,7 +2419,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2620,7 +2622,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2801,7 +2803,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 0,
+      "durationMs": 1,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {
@@ -2997,7 +2999,7 @@
       ],
       "failed": false,
       "model": null,
-      "durationMs": 1,
+      "durationMs": 0,
       "firstAttemptValid": true,
       "usage": [],
       "extraction": {

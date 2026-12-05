@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { checkDeadlineReality, mergeReview, runRulesEngine } from "../../shared/index.js";
+import { buildDecisionHeatmap, checkDeadlineReality, mergeReview, runRulesEngine } from "../../shared/index.js";
 import { llmRawResponseSchema, reviewSchema } from "../src/schemas/briefSchema.js";
 import {
   analyzeWithGemini,
@@ -108,6 +108,25 @@ describe("Ported from briefready-main", () => {
     assert.match(confirmed("deadline")[0].quote.text, /1 June.*1 July/);
     assert.equal(confirmed("feature").length, 2, "features stay separate");
     assert.ok(reviewSchema.safeParse(review).success);
+  });
+
+  it("rules: explicit exclusions are out of scope and stop the matching template question", () => {
+    const cases = [
+      ["Habit app for iOS. Out of scope: social features, payments.", "payments"],
+      ["Shop website. We don't need online payments, only enquiries.", "payments"],
+      ["Mobile app chahiye. Login nahi chahiye.", "login"],
+    ];
+    for (const [original, key] of cases) {
+      const review = mergeReview({ original, rulesResult: runRulesEngine(original) });
+      assert.ok(review.items.some((i) => i.status === "confirmed" && i.category === "constraint"), original);
+      assert.ok(!review.items.some((i) => i.status === "missing" && i.templateKey === key), `${key} not asked: ${original}`);
+      assert.ok(review.brief.find((f) => f.key === "outOfScope").value !== "To be confirmed", original);
+      const cell = buildDecisionHeatmap(review).find((c) => c.key === key);
+      if (cell) assert.equal(cell.status, "out of scope", `heatmap: ${original}`);
+      assert.ok(!review.items.some((i) => i.status === "confirmed" && i.category !== "constraint" && /login|payment/i.test(i.quote?.text ?? "")), `nothing excluded is confirmed: ${original}`);
+    }
+    const plain = "Website with no more than 5 pages and a payment page.";
+    assert.ok(!runRulesEngine(plain).items.some((i) => i.category === "constraint"), "bare 'no' is not an exclusion");
   });
 
   it("contradiction guard: verified sides stop being confirmed and a priority question is added", () => {

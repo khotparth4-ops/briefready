@@ -157,12 +157,16 @@ export default function InsightsPanel({
                 ? "border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
                 : cell.status === "unclear"
                 ? "border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                : cell.status === "out of scope"
+                ? "border-stone-300 bg-stone-50 text-stone-700 hover:bg-stone-100"
                 : "border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100";
             const sym =
               cell.status === "confirmed"
                 ? "✓"
                 : cell.status === "unclear"
                 ? "?"
+                : cell.status === "out of scope"
+                ? "–"
                 : "!";
 
             return (

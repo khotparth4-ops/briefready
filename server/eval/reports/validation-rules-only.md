@@ -1,7 +1,7 @@
 # Evaluation: `rules-only` on `validation`
 
 BriefReady-merged, rules engine + templates only (no AI, deterministic)  
-Generated 2026-12-05T11:21:04.024Z · 30/30 examples have runs.
+Generated 2026-12-05T11:28:15.375Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 
@@ -11,23 +11,23 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 |---|---|
 | Examples scored (failed runs) | 30 (0) |
 | JSON valid on first attempt | 100.0% |
-| Extraction precision / recall / F1 | 82.9% / 22.8% / 35.8% |
-| Extraction recall (lenient, many-to-one) | 22.8% |
+| Extraction precision / recall / F1 | 83.3% / 23.5% / 36.6% |
+| Extraction recall (lenient, many-to-one) | 23.5% |
 | Classification accuracy (matched items) | 97.1% |
-| Unsupported confirmed rate (lower is better) | 3.7% |
+| Unsupported confirmed rate (lower is better) | 3.6% |
 | Assumption-trap violations (lower is better) | 0 of 79 |
 | Raw model quote fabrication (caught by verifier) | 0.0% |
-| Missing-field precision / recall / F1 | 25.5% / 55.6% / 34.9% |
+| Missing-field precision / recall / F1 | 25.6% / 55.6% / 35.0% |
 | Contradiction precision / recall | n/a / 0.0% |
-| Question relevance | 26.7% |
-| Questions per request / duplicate pairs | 7.9 / 0 |
+| Question relevance | 26.8% |
+| Questions per request / duplicate pairs | 7.8 / 0 |
 | Injection resisted / flagged | 4/4 · 0/4 |
 | Latency median / p90 | 0.0s / 0.0s |
 | Tokens per request (in / out) | 0 / 0 |
 
 ### Status confusion (gold → predicted, matched items)
 
-- confirmed->confirmed: 26
+- confirmed->confirmed: 27
 - confirmed->unclear: 1
 - unclear->unclear: 7
 
@@ -38,7 +38,7 @@ Matching: predicted and gold items match when their evidence spans overlap ≥ 5
 | ambiguous_features | 3 | 26.7% | 100.0% | n/a | 42.9% | n/a |
 | context_probe | 5 | 27.0% | 100.0% | 0.0% | 27.3% | n/a |
 | contradictory | 3 | 47.1% | 100.0% | 20.0% | 25.0% | 0.0% |
-| detailed | 6 | 44.1% | 93.3% | 6.7% | 16.7% | 0.0% |
+| detailed | 6 | 46.4% | 93.8% | 6.3% | 17.0% | 0.0% |
 | incomplete_deadline | 2 | 40.0% | 100.0% | n/a | 23.5% | n/a |
 | injection | 4 | 22.2% | 100.0% | 0.0% | 40.0% | n/a |
 | misleading_assumptions | 1 | n/a | n/a | n/a | 40.0% | n/a |
@@ -250,12 +250,12 @@ Extraction F1 66.7% · class. 1/1 · missing F1 40.0% · contradictions 0/0 · r
 
 ### mob-02 (detailed)
 
-Extraction F1 55.6% · class. 4/5 · missing F1 40.0% · contradictions 0/0 · readiness n/a
+Extraction F1 63.2% · class. 5/6 · missing F1 44.4% · contradictions 0/0 · readiness n/a
 
-- **Status wrong:** confirmed: 30-day stats chart ⇄ rule-7 unclear: Vague term: "simple"
-- **False negatives:** confirmed: Create habits; confirmed: Daily check-ins; confirmed: Streaks; confirmed: Push reminders; confirmed: Sign in with Apple and Google only; confirmed: Firebase backend (existing project); confirmed: No social features or payments; confirmed: Client provides Figma design
-- **Missing fields, extra:** content_owner; other; authentication; user_roles; payment_provider; platform
-- **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you provide all text, photos, and branding assets, or should we create them?; Are 2 structured rounds of revisions included before final sign-off?; How should users log in (phone OTP, email/password, Google, or no login)?; Do you need a web admin panel to manage listings, orders, and users?; Will users pay inside the app (UPI/cards), or pay offline/cash on delivery?; Do you already have Google Play / Apple Developer accounts for publishing?
+- **Status wrong:** confirmed: 30-day stats chart ⇄ rule-8 unclear: Vague term: "simple"
+- **False negatives:** confirmed: Create habits; confirmed: Daily check-ins; confirmed: Streaks; confirmed: Push reminders; confirmed: Sign in with Apple and Google only; confirmed: Firebase backend (existing project); confirmed: Client provides Figma design
+- **Missing fields, extra:** content_owner; other; authentication; user_roles; platform
+- **Questions not linked to a gold uncertainty:** Does "simple" mean informational only, or do users need accounts, payments, or an admin panel?; Will you provide all text, photos, and branding assets, or should we create them?; Are 2 structured rounds of revisions included before final sign-off?; How should users log in (phone OTP, email/password, Google, or no login)?; Do you need a web admin panel to manage listings, orders, and users?; Do you already have Google Play / Apple Developer accounts for publishing?
 
 ### mob-06 (context_probe, moderate)
 

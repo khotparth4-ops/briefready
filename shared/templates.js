@@ -408,7 +408,7 @@ export function findCoveringItem(decisionKey, items) {
         if (/\b(admin\s+panel|admin\s+dashboard|back[\s-]?office|cms\s+dashboard)\b/.test(text)) return it;
         break;
       case 'payments':
-        if (/\b(payment|upi|razorpay|stripe|checkout|cash\s+on\s+delivery|cod|gateway)\b/.test(text)) return it;
+        if (/\b(payments?|upi|razorpay|stripe|checkout|cash\s+on\s+delivery|cod|gateways?)\b/.test(text)) return it;
         break;
       case 'store-publishing':
         if (/\b(play\s+store|app\s+store|developer\s+account|store\s+publishing|publish(?:ing)?)\b/.test(text)) {
