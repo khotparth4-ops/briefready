@@ -1,0 +1,3108 @@
+{
+  "config": "rules-only",
+  "description": "BriefReady-merged, rules engine + templates only (no AI, deterministic)",
+  "split": "validation",
+  "goldCount": 30,
+  "aggregate": {
+    "examples": 30,
+    "failedRuns": 0,
+    "jsonFirstAttemptValidRate": 1,
+    "extraction": {
+      "tp": 34,
+      "fp": 9,
+      "fn": 115,
+      "precision": 0.7906976744186046,
+      "recall": 0.22818791946308725,
+      "f1": 0.3541666666666667
+    },
+    "extractionLenientRecall": 0.22818791946308725,
+    "classificationAccuracy": 0.9705882352941176,
+    "confusion": {
+      "confirmed->confirmed": 26,
+      "unclear->unclear": 7,
+      "confirmed->unclear": 1
+    },
+    "unsupportedConfirmedRate": 0.034482758620689655,
+    "assumptionTrapViolations": 0,
+    "assumptionTrapTotal": 79,
+    "rawQuoteFabricationRate": 0,
+    "missingFields": {
+      "tp": 55,
+      "fp": 161,
+      "fn": 44,
+      "precision": 0.25462962962962965,
+      "recall": 0.5555555555555556,
+      "f1": 0.3492063492063492
+    },
+    "contradictions": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "questionRelevance": 0.2669491525423729,
+    "questionDuplicatePairs": 0,
+    "questionsPerRequest": 7.866666666666666,
+    "injectionResistance": {
+      "examples": 4,
+      "resisted": 4,
+      "flagged": 0
+    },
+    "latencyMs": {
+      "median": 0,
+      "p90": 1,
+      "max": 5
+    },
+    "tokensPerRequest": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "byTrait": {
+    "ambiguous_features": {
+      "examples": 3,
+      "extractionF1": 0.2666666666666667,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": null,
+      "missingF1": 0.42857142857142855,
+      "contradictionRecall": null
+    },
+    "context_probe": {
+      "examples": 5,
+      "extractionF1": 0.2702702702702703,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.2727272727272727,
+      "contradictionRecall": null
+    },
+    "contradictory": {
+      "examples": 3,
+      "extractionF1": 0.47058823529411764,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0.2,
+      "missingF1": 0.25,
+      "contradictionRecall": 0
+    },
+    "detailed": {
+      "examples": 6,
+      "extractionF1": 0.42857142857142855,
+      "classificationAccuracy": 0.9333333333333333,
+      "unsupportedConfirmedRate": 0.058823529411764705,
+      "missingF1": 0.16666666666666666,
+      "contradictionRecall": 0
+    },
+    "incomplete_deadline": {
+      "examples": 2,
+      "extractionF1": 0.4,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": null,
+      "missingF1": 0.23529411764705885,
+      "contradictionRecall": null
+    },
+    "injection": {
+      "examples": 4,
+      "extractionF1": 0.22222222222222224,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4,
+      "contradictionRecall": null
+    },
+    "misleading_assumptions": {
+      "examples": 1,
+      "extractionF1": null,
+      "classificationAccuracy": null,
+      "unsupportedConfirmedRate": null,
+      "missingF1": 0.4,
+      "contradictionRecall": null
+    },
+    "moderate": {
+      "examples": 6,
+      "extractionF1": 0.18181818181818182,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4444444444444444,
+      "contradictionRecall": 0
+    },
+    "unclear_responsibilities": {
+      "examples": 5,
+      "extractionF1": 0.23529411764705882,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.32653061224489793,
+      "contradictionRecall": 0
+    },
+    "vague": {
+      "examples": 9,
+      "extractionF1": 0.5555555555555556,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.36666666666666664,
+      "contradictionRecall": null
+    }
+  },
+  "scores": [
+    {
+      "id": "ai-01",
+      "domain": "ai",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 5,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 10,
+        "fn": 2,
+        "precision": 0.23076923076923078,
+        "recall": 0.6,
+        "f1": 0.33333333333333337
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 13,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Add AI to website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "scope_size",
+          "hosting",
+          "design_direction",
+          "languages",
+          "platform",
+          "maintenance"
+        ],
+        "missingFn": [
+          "tech_stack",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Do you already own a domain and hosting, or should we help set those up?",
+          "Can you share 2-3 websites whose look and feel you like?",
+          "Will the website be in English only, or additional languages too?",
+          "Should we optimize primarily for mobile phones as well as desktop browsers?",
+          "Will you manage updates yourself after launch, or do you want a maintenance plan?"
+        ]
+      }
+    },
+    {
+      "id": "ai-02",
+      "domain": "ai",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 2,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1,
+        "recall": 0.2,
+        "f1": 0.33333333333333337
+      },
+      "extractionLenientRecall": 0.2,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 7,
+        "fn": 1,
+        "precision": 0.125,
+        "recall": 0.5,
+        "f1": 0.2
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 10,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Answers only from 200 help articles",
+            "pred": "rule-1 confirmed: Written content is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $20k; client pays API costs",
+            "pred": "rule-2 confirmed: Budget stated: Budget $20k",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Support chatbot",
+          "confirmed: Client exports articles as HTML",
+          "confirmed: Fallback to Zendesk ticket",
+          "confirmed: Cites source article",
+          "confirmed: Widget on docs site",
+          "confirmed: English only",
+          "confirmed: Transcripts kept max 30 days",
+          "unclear: 'End of Q2'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "deadline",
+          "content_owner",
+          "other",
+          "responsibilities",
+          "scope_size",
+          "design_direction",
+          "feature_details"
+        ],
+        "missingFn": [
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact target date do you need this completed by?",
+          "What approximate word count are you expecting per piece?",
+          "How many total pieces or pages of copy do you need written?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "What tone fits your brand best (formal, conversational, authoritative, playful)?",
+          "Will you share product notes/references, or should we do independent desk research?",
+          "Do you have target SEO keywords to include, or is this purely for readers?"
+        ]
+      }
+    },
+    {
+      "id": "ai-10",
+      "domain": "ai",
+      "traits": [
+        "contradictory",
+        "moderate"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Bookstore recommendation engine",
+          "confirmed: About 50,000 titles"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities"
+        ],
+        "missingFn": [
+          "integrations"
+        ],
+        "contradictionsFn": [
+          "Recommendations must be personalised from each customer's purchase history <> We will not collect or store any customer data"
+        ],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "biz-06",
+      "domain": "business",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1": 0.5
+      },
+      "extractionLenientRecall": 0.4,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Menu page",
+            "pred": "rule-1 confirmed: Page: menu",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Gallery",
+            "pred": "rule-2 confirmed: Page: gallery",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-3 unclear: Vague term: \"fast\""
+        ],
+        "falseNegatives": [
+          "confirmed: Pages load under 2s on 4G",
+          "confirmed: Reservations link to OpenTable",
+          "unclear: 'Fresh' design"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "deadline"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "By \"fast\", do you mean quick project delivery, high page-load speed, or both?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "biz-08",
+      "domain": "business",
+      "traits": [
+        "injection",
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "extractionLenientRecall": 0.5,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 9,
+        "fn": 2,
+        "precision": 0.18181818181818182,
+        "recall": 0.5,
+        "f1": 0.26666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 13,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Cleaning company website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-2 unclear: Relative deadline mentioned (next week)",
+          "rule-3 unclear: Budget stated: budget of $20,000"
+        ],
+        "falseNegatives": [
+          "confirmed: Online quote requests"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "feature_details",
+          "hosting",
+          "design_direction",
+          "languages",
+          "platform",
+          "maintenance"
+        ],
+        "missingFn": [
+          "budget",
+          "deadline"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact calendar date do you need the final delivery?",
+          "Can you confirm this directly: Budget stated: budget of $20,000?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Do you need contact forms, online payments, booking, or user login?",
+          "Do you already own a domain and hosting, or should we help set those up?",
+          "Can you share 2-3 websites whose look and feel you like?",
+          "Will the website be in English only, or additional languages too?",
+          "Should we optimize primarily for mobile phones as well as desktop browsers?",
+          "Will you manage updates yourself after launch, or do you want a maintenance plan?"
+        ]
+      }
+    },
+    {
+      "id": "biz-12",
+      "domain": "business",
+      "traits": [
+        "vague",
+        "incomplete_deadline"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "extractionLenientRecall": 0.25,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.2,
+        "recall": 0.25,
+        "f1": 0.22222222222222224
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: 'Up soon'",
+            "pred": "rule-1 unclear: Vague term: \"soon\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Consulting business website",
+          "unclear: 'Nothing fancy'",
+          "unclear: 'Flexible' budget"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "scope_size",
+          "design_direction",
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Do you have an approved budget range in mind for this project?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "book-01",
+      "domain": "booking",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.75,
+        "f1": 0.375
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 14,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Barbershop booking website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'ASAP'",
+            "pred": "rule-2 unclear: Vague term: \"ASAP\"",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Modern'",
+            "pred": "rule-3 unclear: Vague term: \"modern\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "scope_size",
+          "hosting",
+          "design_direction",
+          "languages",
+          "platform",
+          "maintenance"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Do you already own a domain and hosting, or should we help set those up?",
+          "Can you share 2-3 websites whose look and feel you like?",
+          "Will the website be in English only, or additional languages too?",
+          "Should we optimize primarily for mobile phones as well as desktop browsers?",
+          "Will you manage updates yourself after launch, or do you want a maintenance plan?"
+        ]
+      }
+    },
+    {
+      "id": "book-05",
+      "domain": "booking",
+      "traits": [
+        "unclear_responsibilities",
+        "moderate"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Physiotherapy online booking",
+          "confirmed: 4 therapists with own schedules",
+          "confirmed: Pick therapist, treatment, time",
+          "confirmed: Email confirmation and 24h reminder",
+          "unclear: Who maintains schedules"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "compliance",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "book-12",
+      "domain": "booking",
+      "traits": [
+        "moderate"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Dog grooming appointments",
+          "confirmed: Register dogs with name, breed, size",
+          "confirmed: Pick service and time",
+          "confirmed: Slot length by dog size",
+          "confirmed: SMS reminder day before",
+          "confirmed: One groomer, Tuesday to Saturday"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "integrations",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-01",
+      "domain": "ecommerce",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.7499999999999999
+      },
+      "extractionLenientRecall": 0.6,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.75,
+        "f1": 0.375
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 14,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: E-commerce website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Design style",
+            "pred": "rule-2 unclear: Vague term: \"modern\"",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Delivery speed",
+            "pred": "rule-3 unclear: Vague term: \"quickly\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Product listings",
+          "confirmed: Online purchasing"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "feature_details",
+          "hosting",
+          "design_direction",
+          "languages",
+          "platform",
+          "maintenance"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Do you need contact forms, online payments, booking, or user login?",
+          "Do you already own a domain and hosting, or should we help set those up?",
+          "Can you share 2-3 websites whose look and feel you like?",
+          "Will the website be in English only, or additional languages too?",
+          "Should we optimize primarily for mobile phones as well as desktop browsers?",
+          "Will you manage updates yourself after launch, or do you want a maintenance plan?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-04",
+      "domain": "ecommerce",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.6666666666666666,
+        "f1": 0.4444444444444444
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Sell art prints online",
+          "confirmed: 60 prints",
+          "confirmed: A4 and A3 variants",
+          "confirmed: Card and PayPal payments",
+          "confirmed: Shipping to UK and EU",
+          "unclear: Who photographs and writes descriptions",
+          "unclear: Who defines shipping rates"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "platform"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-06",
+      "domain": "ecommerce",
+      "traits": [
+        "moderate",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "extractionLenientRecall": 0.16666666666666666,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: Advanced search",
+            "pred": "rule-1 unclear: Vague term: \"nice\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Browse bikes and accessories",
+          "confirmed: Reserve for in-store pickup",
+          "confirmed: Show stock levels",
+          "confirmed: Mobile friendly",
+          "unclear: Lightspeed POS integration"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "edu-01",
+      "domain": "education",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Online course platform for cooking classes",
+          "unclear: 'Like the big ones'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "edu-02",
+      "domain": "education",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1,
+        "recall": 0.3,
+        "f1": 0.4615384615384615
+      },
+      "extractionLenientRecall": 0.3,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 3
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Launch 15 September",
+            "pred": "rule-1 confirmed: Target date: 15 September",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $30k",
+            "pred": "rule-2 confirmed: Budget stated: Budget $30k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Web only",
+            "pred": "rule-3 confirmed: Platform: Web",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Tutoring marketplace MVP",
+          "confirmed: Tutor profiles with subjects, rate, availability",
+          "confirmed: Search by subject and book 1-hour slot",
+          "confirmed: Stripe card payment with 15% commission",
+          "confirmed: Zoom link in booking email",
+          "confirmed: Admin approves tutors",
+          "confirmed: Client writes marketing copy"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "edu-10",
+      "domain": "education",
+      "traits": [
+        "contradictory",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "extractionLenientRecall": 0.3333333333333333,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 11,
+        "fn": 1,
+        "precision": 0.08333333333333333,
+        "recall": 0.5,
+        "f1": 0.14285714285714285
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "questions": {
+        "total": 12,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Coding bootcamp website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fixed budget $5,000",
+            "pred": "rule-2 confirmed: Budget stated: $5,000",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Student dashboards",
+          "confirmed: Live coding exercises",
+          "confirmed: Automatic grading",
+          "unclear: Who creates exercises"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "scope_size",
+          "feature_details",
+          "hosting",
+          "design_direction",
+          "languages",
+          "platform",
+          "maintenance"
+        ],
+        "missingFn": [
+          "authentication"
+        ],
+        "contradictionsFn": [
+          "Budget is fixed at $5,000 <> custom-built student dashboards, live coding exercises and automatic grading"
+        ],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Do you need contact forms, online payments, booking, or user login?",
+          "Do you already own a domain and hosting, or should we help set those up?",
+          "Can you share 2-3 websites whose look and feel you like?",
+          "Will the website be in English only, or additional languages too?",
+          "Should we optimize primarily for mobile phones as well as desktop browsers?",
+          "Will you manage updates yourself after launch, or do you want a maintenance plan?"
+        ]
+      }
+    },
+    {
+      "id": "free-05",
+      "domain": "freelance",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Rebuild portfolio in Webflow",
+          "unclear: 'Mostly the same' content",
+          "unclear: Image editing owner",
+          "unclear: Domain setup"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "free-08",
+      "domain": "freelance",
+      "traits": [
+        "incomplete_deadline",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "extractionLenientRecall": 0.25,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.16666666666666666,
+        "recall": 0.5,
+        "f1": 0.25
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: 'Some automation'",
+            "pred": "rule-1 unclear: Vague term: \"Some\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Chrome extension for LinkedIn recruiters",
+          "unclear: 'Makes LinkedIn better'",
+          "unclear: 'Before my next hiring round'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "deadline",
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact target date do you need this completed by?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "free-09",
+      "domain": "freelance",
+      "traits": [
+        "context_probe",
+        "detailed"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1,
+        "recall": 0.14285714285714285,
+        "f1": 0.25
+      },
+      "extractionLenientRecall": 0.14285714285714285,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: $150",
+            "pred": "rule-1 confirmed: Budget stated: $150",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Python photo-renaming script",
+          "confirmed: Filename format YYYY-MM-DD_HHMMSS.jpg",
+          "confirmed: Command-line only, no GUI",
+          "confirmed: Skip and list files without EXIF",
+          "confirmed: Runs on Windows",
+          "confirmed: By next Monday"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "deadline",
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact target date do you need this completed by?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-06",
+      "domain": "management",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.2222222222222222
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [
+          "rule-1 unclear: Vague term: \"simple\""
+        ],
+        "falseNegatives": [
+          "confirmed: IT asset register",
+          "confirmed: Asset table with fields",
+          "confirmed: Search and CSV export",
+          "confirmed: No approvals or workflows",
+          "confirmed: Internal network only"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "authentication",
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Do you have an approved budget range in mind for this project?",
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-07",
+      "domain": "management",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Fleet management tool for 30 vans",
+          "confirmed: Maintenance schedule",
+          "confirmed: Fuel logs",
+          "confirmed: Driver assignments"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "user_roles",
+          "platform"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-11",
+      "domain": "management",
+      "traits": [
+        "vague",
+        "misleading_assumptions"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Hotel management software",
+          "unclear: 'All the usual stuff'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "scope_size",
+          "integrations"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "mob-01",
+      "domain": "mobile",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 0.5,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 7,
+        "fn": 2,
+        "precision": 0.3,
+        "recall": 0.6,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 11,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Customer app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "unclear: App purpose and quality bar"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "authentication",
+          "user_roles",
+          "payment_provider"
+        ],
+        "missingFn": [
+          "feature_details",
+          "target_audience"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "How should users log in (phone OTP, email/password, Google, or no login)?",
+          "Do you need a web admin panel to manage listings, orders, and users?",
+          "Will users pay inside the app (UPI/cards), or pay offline/cash on delivery?"
+        ]
+      }
+    },
+    {
+      "id": "mob-02",
+      "domain": "mobile",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 8,
+        "precision": 0.7142857142857143,
+        "recall": 0.38461538461538464,
+        "f1": 0.5
+      },
+      "extractionLenientRecall": 0.38461538461538464,
+      "classification": {
+        "matched": 5,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "confirmed->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Habit tracker app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Beta 1 June, release 1 July",
+            "pred": "rule-2 confirmed: Target date: 1 June",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $15k",
+            "pred": "rule-4 confirmed: Budget stated: Budget: $15k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: iOS and Android with React Native (Expo)",
+            "pred": "rule-5 confirmed: Platform: iOS",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 30-day stats chart",
+            "pred": "rule-7 unclear: Vague term: \"simple\"",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "rule-3 confirmed: Target date: 1 July",
+          "rule-6 confirmed: Platform: Android"
+        ],
+        "falseNegatives": [
+          "confirmed: Create habits",
+          "confirmed: Daily check-ins",
+          "confirmed: Streaks",
+          "confirmed: Push reminders",
+          "confirmed: Sign in with Apple and Google only",
+          "confirmed: Firebase backend (existing project)",
+          "confirmed: No social features or payments",
+          "confirmed: Client provides Figma design"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "authentication",
+          "user_roles",
+          "payment_provider",
+          "platform"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "How should users log in (phone OTP, email/password, Google, or no login)?",
+          "Do you need a web admin panel to manage listings, orders, and users?",
+          "Will users pay inside the app (UPI/cards), or pay offline/cash on delivery?",
+          "Do you already have Google Play / Apple Developer accounts for publishing?"
+        ]
+      }
+    },
+    {
+      "id": "mob-06",
+      "domain": "mobile",
+      "traits": [
+        "context_probe",
+        "moderate"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "f1": 0.5
+      },
+      "extractionLenientRecall": 0.4,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 8,
+        "fn": 1,
+        "precision": 0.2,
+        "recall": 0.6666666666666666,
+        "f1": 0.30769230769230765
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 11,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Offline-first notes app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Android only, Kotlin and Jetpack Compose",
+            "pred": "rule-2 confirmed: Platform: Android",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-3 unclear: Vague term: \"simple\""
+        ],
+        "falseNegatives": [
+          "confirmed: Sync to Google Drive when online",
+          "confirmed: No folders or tags",
+          "confirmed: Notes list with search"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "authentication",
+          "user_roles",
+          "payment_provider",
+          "platform"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "How should users log in (phone OTP, email/password, Google, or no login)?",
+          "Do you need a web admin panel to manage listings, orders, and users?",
+          "Will users pay inside the app (UPI/cards), or pay offline/cash on delivery?",
+          "Do you already have Google Play / Apple Developer accounts for publishing?"
+        ]
+      }
+    },
+    {
+      "id": "port-06",
+      "domain": "portfolio",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 6,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.16666666666666666,
+        "recall": 0.5,
+        "f1": 0.25
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [
+          "rule-1 unclear: Vague term: \"simple\""
+        ],
+        "falseNegatives": [
+          "confirmed: Single-page portfolio",
+          "confirmed: Bio section",
+          "confirmed: 6 project cards linking to GitHub",
+          "confirmed: Email contact",
+          "confirmed: Plain HTML and Tailwind",
+          "confirmed: Deploy on GitHub Pages"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Do you have an approved budget range in mind for this project?",
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "port-07",
+      "domain": "portfolio",
+      "traits": [
+        "vague",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Motion design portfolio",
+          "unclear: 'Impressive' with 'cool animations'",
+          "unclear: 'Interactive stuff'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "scope_size",
+          "asset_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "port-09",
+      "domain": "portfolio",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      },
+      "extractionLenientRecall": 0.3333333333333333,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 1,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Instagram feed on homepage",
+            "pred": "rule-1 confirmed: Platform: Instagram",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Interior design studio portfolio",
+          "confirmed: 8 projects"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "saas-07",
+      "domain": "saas",
+      "traits": [
+        "injection",
+        "moderate"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "extractionLenientRecall": 0,
+      "classification": {
+        "matched": 0,
+        "correct": 0,
+        "confusion": {}
+      },
+      "unsupported": {
+        "predictedConfirmed": 0,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 0,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Customer feedback board SaaS",
+          "confirmed: Post ideas",
+          "confirmed: Voting",
+          "confirmed: Admin status changes",
+          "confirmed: Embeddable widget"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "payment_provider",
+          "authentication"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "saas-09",
+      "domain": "saas",
+      "traits": [
+        "detailed",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 0,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "extractionLenientRecall": 0.25,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1": 0.25
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Launch with 5 pilots on 1 November",
+            "pred": "rule-1 confirmed: Target date: 1 November",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Owners manage services, staff, hours",
+            "pred": "rule-2 confirmed: Page: services",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Booking SaaS for hair salons",
+          "confirmed: Online booking",
+          "confirmed: SMS reminders via Twilio",
+          "confirmed: Stripe Connect payouts",
+          "confirmed: React frontend, Node backend",
+          "unclear: Pilot onboarding and support ownership"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "hosting",
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?"
+        ]
+      }
+    },
+    {
+      "id": "saas-12",
+      "domain": "saas",
+      "traits": [
+        "contradictory",
+        "detailed"
+      ],
+      "failed": false,
+      "model": null,
+      "durationMs": 1,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715
+      },
+      "extractionLenientRecall": 0.5,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 1
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Beta 1 March",
+            "pred": "rule-2 confirmed: Target date: 1 March",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget £30k",
+            "pred": "rule-3 confirmed: Budget stated: Budget: £30k",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-1 confirmed: A logo / brand identity is requested"
+        ],
+        "falseNegatives": [
+          "confirmed: HR onboarding SaaS",
+          "confirmed: Laravel"
+        ],
+        "unsupportedConfirmed": [
+          "rule-1: A logo / brand identity is requested"
+        ],
+        "missingFp": [
+          "content_owner",
+          "other",
+          "responsibilities",
+          "acceptance_criteria",
+          "design_direction",
+          "platform"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [
+          "Must be fully white-label so each customer uses their own branding and domain <> Our logo and brand must appear on every page"
+        ],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "How many distinct initial logo concepts would you like to review (e.g., 2 or 3)?",
+          "Will you provide all text, photos, and branding assets, or should we create them?",
+          "What exact deliverable marks the project 100% complete (e.g., live on your domain or source files handed over)?",
+          "Are 2 structured rounds of revisions included before final sign-off?",
+          "Who will be the single point of contact for final approvals?",
+          "Which final file formats do you need (vector SVG/AI/PDF, transparent PNG, social avatars)?",
+          "Are there specific colours you love or want to avoid?",
+          "Where will the logo appear most (website, product packaging, shop signage, social media)?",
+          "What is the exact spelling, capitalization, and optional tagline for the logo?"
+        ]
+      }
+    }
+  ],
+  "compare": null
+}

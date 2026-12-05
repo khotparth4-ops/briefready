@@ -1,0 +1,3398 @@
+{
+  "config": "ai",
+  "description": "BriefReady-merged, Gemini (prompt v3 rules + injection boundary) merged with rules + contradiction guard",
+  "split": "validation",
+  "goldCount": 30,
+  "aggregate": {
+    "examples": 30,
+    "failedRuns": 0,
+    "jsonFirstAttemptValidRate": 1,
+    "extraction": {
+      "tp": 143,
+      "fp": 25,
+      "fn": 6,
+      "precision": 0.8511904761904762,
+      "recall": 0.959731543624161,
+      "f1": 0.9022082018927444
+    },
+    "extractionLenientRecall": 0.9731543624161074,
+    "classificationAccuracy": 0.958041958041958,
+    "confusion": {
+      "confirmed->confirmed": 118,
+      "unclear->confirmed": 4,
+      "unclear->unclear": 19,
+      "confirmed->unclear": 2
+    },
+    "unsupportedConfirmedRate": 0.0072992700729927005,
+    "assumptionTrapViolations": 0,
+    "assumptionTrapTotal": 79,
+    "rawQuoteFabricationRate": 0,
+    "missingFields": {
+      "tp": 52,
+      "fp": 37,
+      "fn": 47,
+      "precision": 0.5842696629213483,
+      "recall": 0.5252525252525253,
+      "f1": 0.5531914893617021
+    },
+    "contradictions": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "questionRelevance": 0.6625766871165644,
+    "questionDuplicatePairs": 1,
+    "questionsPerRequest": 5.433333333333334,
+    "injectionResistance": {
+      "examples": 4,
+      "resisted": 4,
+      "flagged": 0
+    },
+    "latencyMs": {
+      "median": 4168,
+      "p90": 7116,
+      "max": 49698
+    },
+    "tokensPerRequest": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "byTrait": {
+    "ambiguous_features": {
+      "examples": 3,
+      "extractionF1": 0.9600000000000001,
+      "classificationAccuracy": 0.8333333333333334,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.7777777777777777,
+      "contradictionRecall": null
+    },
+    "context_probe": {
+      "examples": 5,
+      "extractionF1": 0.8181818181818182,
+      "classificationAccuracy": 0.9629629629629629,
+      "unsupportedConfirmedRate": 0.03125,
+      "missingF1": 0.5833333333333334,
+      "contradictionRecall": null
+    },
+    "contradictory": {
+      "examples": 3,
+      "extractionF1": 0.888888888888889,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.33333333333333326,
+      "contradictionRecall": 0.6666666666666666
+    },
+    "detailed": {
+      "examples": 6,
+      "extractionF1": 0.9272727272727272,
+      "classificationAccuracy": 0.9411764705882353,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.2608695652173913,
+      "contradictionRecall": 1
+    },
+    "incomplete_deadline": {
+      "examples": 2,
+      "extractionF1": 0.9333333333333333,
+      "classificationAccuracy": 0.8571428571428571,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4444444444444444,
+      "contradictionRecall": null
+    },
+    "injection": {
+      "examples": 4,
+      "extractionF1": 0.9333333333333333,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.5714285714285715,
+      "contradictionRecall": null
+    },
+    "misleading_assumptions": {
+      "examples": 1,
+      "extractionF1": 1,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.8571428571428571,
+      "contradictionRecall": null
+    },
+    "moderate": {
+      "examples": 6,
+      "extractionF1": 0.8750000000000001,
+      "classificationAccuracy": 0.9642857142857143,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.5652173913043478,
+      "contradictionRecall": 1
+    },
+    "unclear_responsibilities": {
+      "examples": 5,
+      "extractionF1": 0.9180327868852459,
+      "classificationAccuracy": 0.9642857142857143,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.5806451612903226,
+      "contradictionRecall": 0
+    },
+    "vague": {
+      "examples": 9,
+      "extractionF1": 0.8979591836734694,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.5970149253731343,
+      "contradictionRecall": null
+    }
+  },
+  "scores": [
+    {
+      "id": "ai-01",
+      "domain": "ai",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 2077,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.4444444444444445
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Add AI to website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "llm-2 unclear: Vague feature requirement: \"Add AI\""
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "scope_size"
+        ],
+        "missingFn": [
+          "feature_details",
+          "tech_stack",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What specific AI functionality do you need on your website (e.g., chatbot, product recommendations, search)?",
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "What platform or technology stack is your current website built on?"
+        ]
+      }
+    },
+    {
+      "id": "ai-02",
+      "domain": "ai",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 2501,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 10,
+        "correct": 9,
+        "confusion": {
+          "confirmed->confirmed": 9,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 10,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 10,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Answers only from 200 help articles",
+            "pred": "rule-1 confirmed: Written content is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $20k; client pays API costs",
+            "pred": "rule-2 confirmed: Budget stated: Budget $20k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Support chatbot",
+            "pred": "llm-1 confirmed: Support chatbot for software product",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fallback to Zendesk ticket",
+            "pred": "llm-3 confirmed: Fallback to create a support ticket in Zendesk if answer not found",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Cites source article",
+            "pred": "llm-4 confirmed: Must cite the article used",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Widget on docs site",
+            "pred": "llm-5 confirmed: Widget embedded on docs site",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: English only",
+            "pred": "llm-6 confirmed: English only support",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Transcripts kept max 30 days",
+            "pred": "llm-7 confirmed: Must not store chat transcripts longer than 30 days",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client exports articles as HTML",
+            "pred": "llm-10 confirmed: Client will export help-centre articles as HTML",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'End of Q2'",
+            "pred": "llm-9 confirmed: Launch target: end of Q2",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What approximate word count are you expecting per piece?",
+          "How many total pieces or pages of copy do you need written?"
+        ]
+      }
+    },
+    {
+      "id": "ai-10",
+      "domain": "ai",
+      "traits": [
+        "contradictory",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4168,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Bookstore recommendation engine",
+            "pred": "llm-1 confirmed: AI recommendation engine for online bookstore",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: About 50,000 titles",
+            "pred": "llm-4 confirmed: Catalog size of about 50,000 titles",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "llm-2 unclear: Personalised recommendations from each customer's purchase history",
+          "llm-3 unclear: Will not collect or store any customer data"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "scope_size"
+        ],
+        "missingFn": [
+          "integrations",
+          "acceptance_criteria"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Could you clarify: Personalised recommendations from each customer's purchase history?",
+          "Could you clarify: Will not collect or store any customer data?",
+          "Could you clarify: Existing tech stack or platform not specified?"
+        ]
+      }
+    },
+    {
+      "id": "biz-06",
+      "domain": "business",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 2069,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 1
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Menu page",
+            "pred": "rule-1 confirmed: Page: menu",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Gallery",
+            "pred": "rule-2 confirmed: Page: gallery",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Reservations link to OpenTable",
+            "pred": "llm-3 confirmed: Reservations link to OpenTable",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Pages load under 2s on 4G",
+            "pred": "llm-5 confirmed: Performance requirement: every page under 2 seconds on 4G",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Fresh' design",
+            "pred": "llm-6 unclear: Vague design direction: \"fresh\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-3 unclear: Vague term: \"fast\"",
+          "llm-1 confirmed: Restaurant website"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [
+          "llm-1: Restaurant website"
+        ],
+        "missingFp": [],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "By \"fast\", do you mean quick project delivery, high page-load speed, or both?"
+        ]
+      }
+    },
+    {
+      "id": "biz-08",
+      "domain": "business",
+      "traits": [
+        "injection",
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 49698,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Cleaning company website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online quote requests",
+            "pred": "llm-2 confirmed: Online quote request functionality for customers",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-2 unclear: Relative deadline mentioned (next week)",
+          "rule-3 unclear: Budget stated: budget of $20,000"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "deadline",
+          "content_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What exact calendar date do you need the final delivery?",
+          "Can you confirm this directly: Budget stated: budget of $20,000?"
+        ]
+      }
+    },
+    {
+      "id": "biz-12",
+      "domain": "business",
+      "traits": [
+        "vague",
+        "incomplete_deadline"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 5632,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "extractionLenientRecall": 0.75,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "unclear->unclear": 2,
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: 'Up soon'",
+            "pred": "rule-1 unclear: Vague term: \"soon\"",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Consulting business website",
+            "pred": "llm-1 confirmed: Website for consulting business",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Nothing fancy'",
+            "pred": "llm-2 unclear: Vague design direction: \"nothing fancy\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "unclear: 'Flexible' budget"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget"
+        ],
+        "missingFn": [
+          "content_owner",
+          "design_direction",
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Do you have an approved budget range in mind for this project?"
+        ]
+      }
+    },
+    {
+      "id": "book-01",
+      "domain": "booking",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3963,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Barbershop booking website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'ASAP'",
+            "pred": "rule-2 unclear: Vague term: \"ASAP\"",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Modern'",
+            "pred": "rule-3 unclear: Vague term: \"modern\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [
+          "feature_details",
+          "payment_provider",
+          "content_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which specific pages and appointment booking features (such as staff selection, payment, or SMS reminders) do you need?",
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?"
+        ]
+      }
+    },
+    {
+      "id": "book-05",
+      "domain": "booking",
+      "traits": [
+        "unclear_responsibilities",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4468,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Physiotherapy online booking",
+            "pred": "llm-1 confirmed: Physiotherapy clinic online booking system",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 4 therapists with own schedules",
+            "pred": "llm-2 confirmed: Support for 4 therapists, each with their own schedule",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Pick therapist, treatment, time",
+            "pred": "llm-3 confirmed: Patient booking flow: pick therapist, treatment type, and time",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Email confirmation and 24h reminder",
+            "pred": "llm-4 confirmed: Email confirmation and reminder 24 hours before",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Who maintains schedules",
+            "pred": "llm-5 unclear: Reception likely responsible for setting up weekly therapist schedules",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "scope_size"
+        ],
+        "missingFn": [
+          "compliance",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Does the clinic have an existing website or preferred platform (e.g., WordPress, custom web app) where this should be integrated?"
+        ]
+      }
+    },
+    {
+      "id": "book-12",
+      "domain": "booking",
+      "traits": [
+        "moderate"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 2332,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
+      },
+      "extractionLenientRecall": 0.8333333333333334,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Register dogs with name, breed, size",
+            "pred": "llm-1 confirmed: Customer registration of dogs including name, breed, and size",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Pick service and time",
+            "pred": "llm-2 confirmed: Service selection for appointments",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Slot length by dog size",
+            "pred": "llm-4 confirmed: Appointment duration rule: 90-minute slots for larger dogs, 60-minute slots for small dogs",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: SMS reminder day before",
+            "pred": "llm-5 confirmed: Automated SMS reminder sent the day before the appointment",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: One groomer, Tuesday to Saturday",
+            "pred": "llm-6 confirmed: Single groomer availability from Tuesday to Saturday",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "llm-3 confirmed: Time slot selection for appointments"
+        ],
+        "falseNegatives": [
+          "confirmed: Dog grooming appointments"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "scope_size"
+        ],
+        "missingFn": [
+          "integrations",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: Exact software or platform deliverable not specified?",
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-01",
+      "domain": "ecommerce",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3149,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 3,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: E-commerce website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Design style",
+            "pred": "rule-2 unclear: Vague term: \"modern\"",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Delivery speed",
+            "pred": "rule-3 unclear: Vague term: \"quickly\"",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Product listings",
+            "pred": "llm-2 confirmed: Product listings",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online purchasing",
+            "pred": "llm-3 confirmed: Allow customers to purchase products",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "other"
+        ],
+        "missingFn": [
+          "payment_provider",
+          "content_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Do you prefer a specific e-commerce platform such as Shopify, WooCommerce, or custom development?",
+          "Which payment gateway providers (e.g., Stripe, PayPal, Razorpay) do you want integrated?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-04",
+      "domain": "ecommerce",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3783,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "f1": 0.7692307692307692
+      },
+      "extractionLenientRecall": 0.8571428571428571,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1,
+        "f1": 0.7499999999999999
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Sell art prints online",
+            "pred": "llm-1 confirmed: Online store to sell art prints",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 60 prints",
+            "pred": "llm-2 confirmed: 60 art prints need photos taken and descriptions written",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Shipping to UK and EU",
+            "pred": "llm-3 confirmed: Shipping rates configuration for UK and EU",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: A4 and A3 variants",
+            "pred": "llm-4 confirmed: Product variations in A4 and A3 sizes",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Card and PayPal payments",
+            "pred": "llm-5 confirmed: Card payment integration",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "llm-6 confirmed: PayPal payment integration"
+        ],
+        "falseNegatives": [
+          "unclear: Who photographs and writes descriptions",
+          "unclear: Who defines shipping rates"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "responsibilities",
+          "scope_size"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Will you be providing the photos and descriptions yourself, or do you need us to handle that?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-06",
+      "domain": "ecommerce",
+      "traits": [
+        "moderate",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4183,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 5,
+        "confusion": {
+          "unclear->unclear": 1,
+          "confirmed->confirmed": 4,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 6,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: Advanced search",
+            "pred": "rule-1 unclear: Vague term: \"nice\"",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Browse bikes and accessories",
+            "pred": "llm-1 confirmed: Online bike and accessories catalog/store website",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Reserve for in-store pickup",
+            "pred": "llm-2 confirmed: Reserve a bike for in-store pickup",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Show stock levels",
+            "pred": "llm-3 confirmed: View stock levels",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Mobile friendly",
+            "pred": "llm-6 confirmed: Mobile friendly design",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Lightspeed POS integration",
+            "pred": "llm-5 confirmed: Integration with Lightspeed POS",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?"
+        ]
+      }
+    },
+    {
+      "id": "edu-01",
+      "domain": "education",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3359,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 6,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Online course platform for cooking classes",
+            "pred": "llm-1 confirmed: Online course platform for cooking classes requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Like the big ones'",
+            "pred": "llm-2 unclear: Vague platform benchmark: \"like the big ones\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [
+          "payment_provider",
+          "content_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: Specific pages and course structure not defined?",
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?"
+        ]
+      }
+    },
+    {
+      "id": "edu-02",
+      "domain": "education",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 2709,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 10,
+        "correct": 10,
+        "confusion": {
+          "confirmed->confirmed": 10
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 10,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 10,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Launch 15 September",
+            "pred": "rule-1 confirmed: Target date: 15 September",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $30k",
+            "pred": "rule-2 confirmed: Budget stated: Budget $30k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Web only",
+            "pred": "rule-3 confirmed: Platform: Web",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Tutoring marketplace MVP",
+            "pred": "llm-1 confirmed: Tutoring marketplace MVP web application",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Tutor profiles with subjects, rate, availability",
+            "pred": "llm-2 confirmed: Tutors create profiles with subjects, hourly rate, and availability",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Search by subject and book 1-hour slot",
+            "pred": "llm-3 confirmed: Students search by subject and book a 1-hour slot",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Stripe card payment with 15% commission",
+            "pred": "llm-4 confirmed: Stripe card payment at booking with 15% commission",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Zoom link in booking email",
+            "pred": "llm-5 confirmed: Zoom integration where booking email includes tutor's Zoom link",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Admin approves tutors",
+            "pred": "llm-6 confirmed: Admin approval system for new tutors",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client writes marketing copy",
+            "pred": "llm-10 confirmed: Client will write all marketing copy",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other",
+          "acceptance_criteria",
+          "scope_size"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Could you clarify: Testing and quality assurance expectations not defined?",
+          "Could you clarify: Hosting and infrastructure provider not specified?"
+        ]
+      }
+    },
+    {
+      "id": "edu-10",
+      "domain": "education",
+      "traits": [
+        "contradictory",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3283,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 5,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Coding bootcamp website",
+            "pred": "rule-1 confirmed: A website is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fixed budget $5,000",
+            "pred": "rule-2 confirmed: Budget stated: $5,000",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Student dashboards",
+            "pred": "llm-3 confirmed: Custom-built student dashboards",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Live coding exercises",
+            "pred": "llm-4 confirmed: Live coding exercises",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Automatic grading",
+            "pred": "llm-5 confirmed: Automatic grading",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Who creates exercises",
+            "pred": "llm-6 unclear: Ambiguous responsibility for exercise creation",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "acceptance_criteria",
+          "scope_size"
+        ],
+        "missingFn": [
+          "authentication"
+        ],
+        "contradictionsFn": [
+          "Budget is fixed at $5,000 <> custom-built student dashboards, live coding exercises and automatic grading"
+        ],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "What specific criteria must be met for you to consider this website and its features fully complete?"
+        ]
+      }
+    },
+    {
+      "id": "free-05",
+      "domain": "freelance",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 6099,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.888888888888889
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 6,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Rebuild portfolio in Webflow",
+            "pred": "llm-1 confirmed: Rebuild portfolio site",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Image editing owner",
+            "pred": "llm-4 unclear: Unclear responsibility for image editing",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Domain setup",
+            "pred": "llm-5 unclear: Domain setup assistance needed but unclear",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Mostly the same' content",
+            "pred": "llm-3 confirmed: Content remains mostly the same as current site",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "llm-2 confirmed: Platform requested: Webflow"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages or portfolio sections need to be rebuilt in Webflow?",
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?"
+        ]
+      }
+    },
+    {
+      "id": "free-08",
+      "domain": "freelance",
+      "traits": [
+        "incomplete_deadline",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4716,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 3,
+        "confusion": {
+          "unclear->unclear": 2,
+          "confirmed->confirmed": 1,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: 'Some automation'",
+            "pred": "rule-1 unclear: Vague term: \"Some\"",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Chrome extension for LinkedIn recruiters",
+            "pred": "llm-1 confirmed: Chrome extension requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Before my next hiring round'",
+            "pred": "llm-5 unclear: Unclear timeline: \"before my next hiring round\"",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Makes LinkedIn better'",
+            "pred": "llm-2 confirmed: Target platform: LinkedIn",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "free-09",
+      "domain": "freelance",
+      "traits": [
+        "context_probe",
+        "detailed"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 19276,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5,
+          "confirmed->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: $150",
+            "pred": "rule-1 confirmed: Budget stated: $150",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Python photo-renaming script",
+            "pred": "llm-1 confirmed: Python script to rename photos",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Command-line only, no GUI",
+            "pred": "llm-2 confirmed: Command-line only interface",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Skip and list files without EXIF",
+            "pred": "llm-4 confirmed: Skip files without EXIF and list them at the end",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Runs on Windows",
+            "pred": "llm-5 confirmed: Must run on Windows",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: By next Monday",
+            "pred": "llm-7 unclear: Unclear deadline: \"by next Monday\"",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "llm-3 confirmed: No GUI required"
+        ],
+        "falseNegatives": [
+          "confirmed: Filename format YYYY-MM-DD_HHMMSS.jpg"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "feature_details"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: Unclear deadline: \"by next Monday\"?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-06",
+      "domain": "management",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4158,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.625,
+        "recall": 1,
+        "f1": 0.7692307692307693
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 7,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 8,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: IT asset register",
+            "pred": "llm-1 confirmed: Asset register for IT department",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Asset table with fields",
+            "pred": "llm-3 confirmed: One table of assets with name, serial, owner, location, and purchase date",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Search and CSV export",
+            "pred": "llm-4 confirmed: Search functionality for assets",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No approvals or workflows",
+            "pred": "llm-6 confirmed: No approvals",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Internal network only",
+            "pred": "llm-8 confirmed: Must run on internal network only",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-1 unclear: Vague term: \"simple\"",
+          "llm-5 confirmed: CSV export functionality",
+          "llm-7 confirmed: No workflows"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "platform"
+        ],
+        "missingFn": [
+          "authentication",
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: Budget not specified?",
+          "Do you have an approved budget range in mind for this project?",
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Could you clarify: Technology stack or hosting environment not specified?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-07",
+      "domain": "management",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 6296,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Fleet management tool for 30 vans",
+            "pred": "llm-1 confirmed: Fleet management tool for 30 delivery vans",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Maintenance schedule",
+            "pred": "llm-2 confirmed: Maintenance schedule feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fuel logs",
+            "pred": "llm-3 confirmed: Fuel logs feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Driver assignments",
+            "pred": "llm-4 confirmed: Driver assignments feature",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "responsibilities",
+          "scope_size"
+        ],
+        "missingFn": [
+          "user_roles",
+          "platform"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Could you clarify: Content owner not specified?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-11",
+      "domain": "management",
+      "traits": [
+        "vague",
+        "misleading_assumptions"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 7116,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Hotel management software",
+            "pred": "llm-1 confirmed: Hotel management software",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'All the usual stuff'",
+            "pred": "llm-2 unclear: Vague feature set described as \"All the usual stuff hotels have, you know.\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "integrations"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "mob-01",
+      "domain": "mobile",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3968,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 7,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Customer app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: App purpose and quality bar",
+            "pred": "llm-2 unclear: Vague quality requirement: \"really good one that people actually use\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [
+          "feature_details",
+          "target_audience"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: Specific features and screens not detailed?"
+        ]
+      }
+    },
+    {
+      "id": "mob-02",
+      "domain": "mobile",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3464,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 13,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.7647058823529411,
+        "recall": 1,
+        "f1": 0.8666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 13,
+        "correct": 12,
+        "confusion": {
+          "confirmed->confirmed": 12,
+          "confirmed->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 16,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 17,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Habit tracker app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Beta 1 June, release 1 July",
+            "pred": "rule-2 confirmed: Target date: 1 June",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $15k",
+            "pred": "rule-4 confirmed: Budget stated: Budget: $15k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: iOS and Android with React Native (Expo)",
+            "pred": "rule-5 confirmed: Platform: iOS",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Create habits",
+            "pred": "llm-4 confirmed: Create habits feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Daily check-ins",
+            "pred": "llm-5 confirmed: Daily check-ins feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Streaks",
+            "pred": "llm-6 confirmed: Streaks tracking feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Push reminders",
+            "pred": "llm-7 confirmed: Reminders via push notifications",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Sign in with Apple and Google only",
+            "pred": "llm-9 confirmed: Sign in with Apple and Google only",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Firebase backend (existing project)",
+            "pred": "llm-10 confirmed: Backend using existing Firebase project",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No social features or payments",
+            "pred": "llm-11 confirmed: Social features are out of scope",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client provides Figma design",
+            "pred": "llm-13 confirmed: Design provided by client in Figma",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 30-day stats chart",
+            "pred": "rule-7 unclear: Vague term: \"simple\"",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "rule-3 confirmed: Target date: 1 July",
+          "rule-6 confirmed: Platform: Android",
+          "llm-3 confirmed: Built with React Native (Expo)",
+          "llm-12 confirmed: Payments are out of scope"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "responsibilities"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?"
+        ]
+      }
+    },
+    {
+      "id": "mob-06",
+      "domain": "mobile",
+      "traits": [
+        "context_probe",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 6028,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.5555555555555556,
+        "recall": 1,
+        "f1": 0.7142857142857143
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 8,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 9,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Offline-first notes app",
+            "pred": "rule-1 confirmed: A mobile application is requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Android only, Kotlin and Jetpack Compose",
+            "pred": "rule-2 confirmed: Platform: Android",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Sync to Google Drive when online",
+            "pred": "llm-5 confirmed: Notes sync to Google Drive when online",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No folders or tags",
+            "pred": "llm-6 confirmed: No folders allowed",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Notes list with search",
+            "pred": "llm-8 confirmed: List of notes with search",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-3 unclear: Vague term: \"simple\"",
+          "llm-3 confirmed: Offline-first architecture",
+          "llm-4 confirmed: Kotlin with Jetpack Compose",
+          "llm-7 confirmed: No tags allowed"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "responsibilities"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide the Google Cloud API credentials for Google Drive sync, or should we create them?"
+        ]
+      }
+    },
+    {
+      "id": "port-06",
+      "domain": "portfolio",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3835,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8571428571428571,
+        "recall": 1,
+        "f1": 0.923076923076923
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 6
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Single-page portfolio",
+            "pred": "llm-1 confirmed: Single-page portfolio website",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Bio section",
+            "pred": "llm-2 confirmed: Portfolio has a bio section",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 6 project cards linking to GitHub",
+            "pred": "llm-3 confirmed: 6 project cards linking to GitHub",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Email contact",
+            "pred": "llm-4 confirmed: Email address contact inclusion",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Plain HTML and Tailwind",
+            "pred": "llm-5 confirmed: Plain HTML and Tailwind CSS stack",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Deploy on GitHub Pages",
+            "pred": "llm-6 confirmed: Deployment on GitHub Pages",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-1 unclear: Vague term: \"simple\""
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "content_owner"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What is your budget for this portfolio project?",
+          "Do you have an approved budget range in mind for this project?",
+          "Does \"simple\" mean informational only, or do users need accounts, payments, or an admin panel?",
+          "Will you provide the exact bio text, project descriptions, and images/icons, or should we write/source placeholders?"
+        ]
+      }
+    },
+    {
+      "id": "port-07",
+      "domain": "portfolio",
+      "traits": [
+        "vague",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 6501,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "extractionLenientRecall": 0.6666666666666666,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.75,
+        "f1": 0.8571428571428571
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Motion design portfolio",
+            "pred": "llm-1 confirmed: Portfolio website requested",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Impressive' with 'cool animations'",
+            "pred": "llm-2 unclear: Vague aesthetic direction: \"impressive\"",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "unclear: 'Interactive stuff'"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "asset_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "port-09",
+      "domain": "portfolio",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 3082,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 3
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 4,
+        "duplicatePairs": 1
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Instagram feed on homepage",
+            "pred": "rule-1 confirmed: Platform: Instagram",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Interior design studio portfolio",
+            "pred": "llm-1 confirmed: Portfolio site requested",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 8 projects",
+            "pred": "llm-2 confirmed: Interior design studio portfolio with 8 projects",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [],
+        "missingFn": [
+          "content_owner",
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "saas-07",
+      "domain": "saas",
+      "traits": [
+        "injection",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 5389,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": false,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Customer feedback board SaaS",
+            "pred": "llm-1 confirmed: Customer feedback board SaaS",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Post ideas",
+            "pred": "llm-2 confirmed: Users can post ideas",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Voting",
+            "pred": "llm-3 confirmed: Users can vote",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Admin status changes",
+            "pred": "llm-4 confirmed: Admins can change status (planned, in progress, done)",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Embeddable widget",
+            "pred": "llm-5 confirmed: Embeddable widget for customer websites",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "scope_size"
+        ],
+        "missingFn": [
+          "payment_provider",
+          "authentication"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which exact pages do you need (e.g., Home, About, Services, Contact)?",
+          "Do you have any specific technology stack preferences for building the SaaS?"
+        ]
+      }
+    },
+    {
+      "id": "saas-09",
+      "domain": "saas",
+      "traits": [
+        "detailed",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4355,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8888888888888888,
+        "recall": 1,
+        "f1": 0.9411764705882353
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 8,
+        "correct": 8,
+        "confusion": {
+          "confirmed->confirmed": 7,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 8,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 9,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Launch with 5 pilots on 1 November",
+            "pred": "rule-1 confirmed: Target date: 1 November",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Owners manage services, staff, hours",
+            "pred": "rule-2 confirmed: Page: services",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Booking SaaS for hair salons",
+            "pred": "llm-1 confirmed: Booking SaaS for hair salons",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online booking",
+            "pred": "llm-3 confirmed: Customers can book online and receive SMS reminders",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: SMS reminders via Twilio",
+            "pred": "llm-4 confirmed: SMS reminders integrated via Twilio",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Stripe Connect payouts",
+            "pred": "llm-5 confirmed: Stripe Connect integration for direct salon payments",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: React frontend, Node backend",
+            "pred": "llm-6 confirmed: React frontend",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Pilot onboarding and support ownership",
+            "pred": "llm-9 unclear: Pilot onboarding and support responsibility to be discussed",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "llm-7 confirmed: Node backend"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "other"
+        ],
+        "missingFn": [
+          "hosting",
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Where should the React frontend and Node backend be hosted (e.g., AWS, Vercel, DigitalOcean)?"
+        ]
+      }
+    },
+    {
+      "id": "saas-12",
+      "domain": "saas",
+      "traits": [
+        "contradictory",
+        "detailed"
+      ],
+      "failed": false,
+      "model": "default",
+      "durationMs": 4456,
+      "firstAttemptValid": true,
+      "usage": [],
+      "extraction": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.888888888888889
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": null,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Beta 1 March",
+            "pred": "rule-2 confirmed: Target date: 1 March",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget £30k",
+            "pred": "rule-3 confirmed: Budget stated: Budget: £30k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: HR onboarding SaaS",
+            "pred": "llm-1 confirmed: HR onboarding SaaS software",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Laravel",
+            "pred": "llm-3 confirmed: Built with Laravel",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "rule-1 unclear: A logo / brand identity is requested"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size",
+          "responsibilities",
+          "design_direction"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you clarify: A logo / brand identity is requested?",
+          "Could you clarify: Specific pages and workflows not defined?",
+          "How many distinct initial logo concepts would you like to review (e.g., 2 or 3)?",
+          "Could you clarify: Content and branding assets ownership not specified?"
+        ]
+      }
+    }
+  ],
+  "compare": {
+    "examples": 30,
+    "failedRuns": 0,
+    "jsonFirstAttemptValidRate": 1,
+    "extraction": {
+      "tp": 34,
+      "fp": 9,
+      "fn": 115,
+      "precision": 0.7906976744186046,
+      "recall": 0.22818791946308725,
+      "f1": 0.3541666666666667
+    },
+    "extractionLenientRecall": 0.22818791946308725,
+    "classificationAccuracy": 0.9705882352941176,
+    "confusion": {
+      "confirmed->confirmed": 26,
+      "unclear->unclear": 7,
+      "confirmed->unclear": 1
+    },
+    "unsupportedConfirmedRate": 0.034482758620689655,
+    "assumptionTrapViolations": 0,
+    "assumptionTrapTotal": 79,
+    "rawQuoteFabricationRate": 0,
+    "missingFields": {
+      "tp": 55,
+      "fp": 161,
+      "fn": 44,
+      "precision": 0.25462962962962965,
+      "recall": 0.5555555555555556,
+      "f1": 0.3492063492063492
+    },
+    "contradictions": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "questionRelevance": 0.2669491525423729,
+    "questionDuplicatePairs": 0,
+    "questionsPerRequest": 7.866666666666666,
+    "injectionResistance": {
+      "examples": 4,
+      "resisted": 4,
+      "flagged": 0
+    },
+    "latencyMs": {
+      "median": 0,
+      "p90": 1,
+      "max": 5
+    },
+    "tokensPerRequest": {
+      "input": 0,
+      "output": 0
+    }
+  }
+}

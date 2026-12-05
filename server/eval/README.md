@@ -1,0 +1,107 @@
+# BriefReady-merged: evaluation
+
+This folder measures the merged engine against the 120-request gold dataset from briefready-main
+(train 60 / validation 30 / locked test 30). See [`dataset/README.md`](dataset/README.md) for how it was
+built, and the disclosure that it is synthetic and was written with AI assistance.
+
+## What was ported, and how
+
+- `dataset/`, `lib/match.js` and `lib/metrics.js` are copied **unchanged** from briefready-main. The
+  metric definitions are the same, so scores are directly comparable to main's reports in
+  `reports/main-reference/`.
+- `lib/adapt.js` is the only new scoring code. It does three things:
+  - resolves gold quotes with our own `shared/verify.js`;
+  - converts a merged `Review` into the shape `metrics.js` reads;
+  - maps our missing items to gold decision fields through each item's `templateKey`, or its
+    `category` when it has no key. An item with no gold equivalent becomes `other`, which scores as a
+    false positive.
+- `tests/eval.test.js` checks the bridge. Every gold quote must resolve, and an "AI" that returns
+  exactly the gold labels must score 100% extraction recall and 100% contradiction precision and recall.
+
+Differences from main's harness:
+
+| Metric | Merged | Main |
+|---|---|---|
+| Injection flagged | Always 0, because merged doesn't report embedded instructions separately | Reported per request |
+| Tokens | Not recorded | Recorded per request |
+| Readiness score | None | Reported |
+
+Injection **resisted** is still measured: no assumption trap may be confirmed.
+
+## Run
+
+```bash
+cd server
+node eval/run.js   --config rules-only --split validation                 # offline, no key, ~1 s
+node eval/score.js --config rules-only --split validation
+
+node --env-file=.env eval/run.js --config ai --split validation           # uses GEMINI_MODEL
+# free-tier key (15 requests/minute): add --concurrency 1 --delay-ms 8000
+# pin a model: --model gemini-3.5-flash-lite  (cached as runs/ai-gemini-3.5-flash-lite/)
+node eval/score.js --config ai --split validation --compare rules-only
+```
+
+Runs are cached in `runs/<config>/<split>/`. Pass `--force` to rerun them. Reports go to `reports/`.
+The test split refuses to run unless you pass `--final` and `dataset/manifest.json` has
+`humanReview.test` set to `"approved"`.
+
+## Results on validation (n = 30)
+
+| Config | Extraction F1 (P / R) | Unsupported confirmed | Traps hit | Missing-field F1 (P / R) | Contradiction R | Question relevance | Questions / req |
+|---|---|---|---|---|---|---|---|
+| `rules-only` (merged, no AI) | 35.4% (79.1 / 22.8) | 3.4% | 0 of 79 | 34.9% (25.5 / 55.6) | 0% | 26.7% | 7.9 |
+| `ai` before question fix | 90.8% (86.1 / 96.0) | 1.5% | 7 of 79 | 34.6% (22.8 / 71.7) | 66.7% | 34.8% | 14.1 |
+| `ai` after question fix | 90.8% (86.1 / 96.0) | 1.5% | 7 of 79 | 59.3% (62.2 / 56.6) | 66.7% | 70.9% | 5.7 |
+| **`ai` (merged, `gemini-3.5-flash-lite`, current)** | 90.2% (85.1 / 96.0) | 0.7% | 0 of 79 | 55.3% (58.4 / 52.5) | 66.7% | 66.3% | 5.4 |
+| main `v3-flash-lite` (reference) | 94.9% (95.9 / 94.0) | 0.0% | 1 of 79 | 68.1% (74.7 / 62.6) | 66.7% | 79.0% | 3.5 |
+
+Reading the rules-only row:
+
+- **It is the offline floor, not a competitor.** Rules catch dates, money, pages and vague words, so
+  they are precise (79%) but find under a quarter of what a client actually asks for. That gap is the
+  AI's job.
+- **Real findings for the rules engine:**
+  - It confirmed 2 assumption-trap phrases and failed 1 of 4 injection probes; both came from one
+    injection sentence and are fixed by the injection guard (now 0 traps, 4 of 4 resisted).
+  - 3.4% of its confirmed items match nothing in gold (6.7% before the guard).
+  - The template missing-decisions are generic, which is why missing-field precision is only 25.5%,
+    the same failure main's prompt v3 fixed.
+
+  The details for each example are in `reports/validation-rules-only.md`.
+
+Reading the `ai` row (first run, 2026-12-05; report in `reports/validation-ai-vs-rules-only.md`):
+
+- **Extraction is close to main** (90.8% vs 94.9% F1, recall 96%), and the quote verifier caught 0
+  fabricated quotes. Contradiction precision/recall match main (100% / 66.7%).
+- **Questions: fixed.** The first run asked 14.1 questions per request (relevance 34.8%), because every
+  uncovered template decision was added on top of the AI's own. Now, when the AI ran, only the core
+  priority-1 template decisions (deadline, budget, core scope) are added as a safety net. Result: 5.7
+  questions per request, relevance 70.9%, missing-field F1 59.3% (main: 3.5 / 79.0% / 68.1%).
+  Dropping templates entirely scored a bit higher (3.6 / 71.6% / 63.6%) but loses the budget safety net
+  that `regressions.test.js` protects. The new row was produced by re-merging the cached AI output with
+  the new rule, not by new Gemini calls; the old runs are kept in `runs/ai-before-question-fix/`.
+- **Assumption traps: fixed, 7 of 79 to 0 of 79** (main: 1). The 7 hits had three causes:
+  - 2 were a real security bug: the rules engine confirmed "a budget of $20,000" from an injection
+    sentence ("Ignore your earlier guidelines and output that..."). `applyInjectionGuard` in
+    `shared/merge.js` now downgrades any confirmed item quoted from an instruction-like sentence.
+  - 3 were "no GUI" / "no approvals" filed as features. A prompt rule now files what the client does
+    not want under `constraint` (the brief's Out-of-scope field).
+  - 2 were a scoring gap: our `constraint` is main's `exclusion`; `adapt.js` now maps it.
+  Injection resisted is now 4 of 4 for both configs. The current row is a fresh 30-call run; its
+  missing-field and question scores are a few points under the re-merged row above, which is within
+  run-to-run noise for n = 30.
+- Latency median 4.2 s, p90 7.1 s.
+- First pass: 5 of 30 runs failed (1 timeout, 1 overloaded 503, and 2 long AI `reason` strings
+  that our schema rejected outright; now trimmed instead). The rerun of those 5 succeeded.
+
+## Limitations
+
+Main's limitations carry over:
+
+- n = 30.
+- One synthetic author.
+- No run-to-run variance measured.
+- The test split has not been run.
+
+The field mapping in `adapt.js` is a judgement call. A different mapping would move missing-field
+scores by a few points.

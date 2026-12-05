@@ -1,0 +1,241 @@
+/**
+ * Deterministic merger combining Rules Engine output, verified LLM items,
+ * and Project-Type Templates into a complete, invariant-safe Review object.
+ */
+
+import { isValidProjectType } from './types.js';
+import { sanitizeAndVerifyLLMItems, verifyQuote } from './verify.js';
+import { unmaskToken } from './pii.js';
+import { generateMissingItems } from './templates.js';
+import {
+  buildBriefFromReview,
+  buildChecklistFromReview,
+  buildQuestionsFromReview,
+} from './brief.js';
+
+/** Returns positive character overlap length between two Quote objects, or 0. */
+function quoteOverlap(a, b) {
+  if (!a || !b) return 0;
+  return Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));
+}
+
+/**
+ * Merges rulesResult, optional raw llmResult, and template missing items into a complete Review.
+ * Deduplicates by category & overlapping offsets, prefers verified quotes, and prefers rules'
+ * confirmed items for explicit dates and money.
+ */
+export function mergeReview({
+  original,
+  rulesResult,
+  llmResult = null,
+  mode = 'rules-only',
+  piiReplacements = [],
+}) {
+  const safeOriginal = typeof original === 'string' ? original : '';
+  const safeRules = rulesResult || {
+    projectType: 'other',
+    items: [],
+    vagueTerms: [],
+    redFlags: [],
+  };
+
+  // Prefer rules-detected projectType when non-'other'; only allow LLM to refine 'other'
+  const projectType =
+    safeRules.projectType && safeRules.projectType !== 'other'
+      ? safeRules.projectType
+      : llmResult && isValidProjectType(llmResult.projectType) && llmResult.projectType !== 'other'
+        ? llmResult.projectType
+        : safeRules.projectType;
+
+  const verifiedLlmItems =
+    llmResult && Array.isArray(llmResult.items)
+      ? sanitizeAndVerifyLLMItems(safeOriginal, llmResult.items, piiReplacements)
+      : [];
+
+  const vagueTerms = Array.isArray(safeRules.vagueTerms) ? safeRules.vagueTerms : [];
+
+  /** @type {import('./types.js').ReviewItem[]} */
+  const merged = safeRules.items.map((it) => ({ ...it }));
+
+  for (const aiItem of verifiedLlmItems) {
+    // Block any LLM confirmed item whose quote is a rules-detected vague term
+    let candidateItem = aiItem;
+    if (candidateItem.status === 'confirmed' && candidateItem.quote) {
+      const overlapsVague = vagueTerms.some(
+        (vt) => candidateItem.quote.start < vt.end && candidateItem.quote.end > vt.start
+      );
+      if (overlapsVague) {
+        candidateItem = {
+          ...candidateItem,
+          status: 'unclear',
+          reason:
+            candidateItem.reason ||
+            'Contains vague wording detected by the rules engine and needs clarification.',
+          question:
+            candidateItem.question ||
+            `Could you clarify what you specifically mean by "${candidateItem.quote.text}"?`,
+        };
+      }
+    }
+
+    const dupIdx = merged.findIndex((existing) => {
+      if (existing.quote && candidateItem.quote) {
+        const overlap = quoteOverlap(existing.quote, candidateItem.quote);
+        if (overlap > 0) {
+          if (existing.category === candidateItem.category) return true;
+          const minLen = Math.min(
+            existing.quote.end - existing.quote.start,
+            candidateItem.quote.end - candidateItem.quote.start
+          );
+          if (minLen > 0 && overlap / minLen >= 0.8) return true;
+        }
+      }
+      if (existing.summary.trim().toLowerCase() === candidateItem.summary.trim().toLowerCase()) {
+        return true;
+      }
+      // Also avoid duplicate missing items in the same category with identical question
+      if (
+        existing.status === 'missing' &&
+        candidateItem.status === 'missing' &&
+        existing.category === candidateItem.category &&
+        existing.question &&
+        candidateItem.question &&
+        existing.question.trim().toLowerCase() === candidateItem.question.trim().toLowerCase()
+      ) {
+        return true;
+      }
+      return false;
+    });
+
+    if (dupIdx === -1) {
+      merged.push(candidateItem);
+      continue;
+    }
+
+    const existing = merged[dupIdx];
+
+    // Prefer rules' confirmed items for explicit dates and money
+    if (
+      existing.source === 'rules' &&
+      existing.status === 'confirmed' &&
+      (existing.category === 'deadline' || existing.category === 'budget')
+    ) {
+      continue;
+    }
+
+    // Never let an LLM confirmed item overwrite a rules unclear item on the same span
+    if (existing.source === 'rules' && existing.status === 'unclear' && candidateItem.status === 'confirmed') {
+      continue;
+    }
+
+    // Prefer a verified quote over an unverified item
+    if (!existing.verified && candidateItem.verified) {
+      merged[dupIdx] = candidateItem;
+    }
+  }
+
+  applyContradictionGuard(safeOriginal, merged, llmResult?.contradictions, piiReplacements);
+  applyInjectionGuard(safeOriginal, merged);
+
+  // Append template missing items for any decision still uncovered by confirmed/unclear items
+  // With AI, keep only core (priority-1) template decisions as a safety net: the AI picks the rest.
+  // Eval (validation): all templates gave 14.1 questions/request at 34.8% relevance; this gives 5.7 at 70.9%.
+  const templateMissing = generateMissingItems(projectType, merged).filter(
+    (t) => !llmResult || t.priority === 1
+  );
+  for (const tplItem of templateMissing) {
+    const alreadyMissing = merged.some(
+      (existing) =>
+        existing.status === 'missing' &&
+        (existing.templateKey === tplItem.templateKey ||
+          existing.summary.toLowerCase() === tplItem.summary.toLowerCase())
+    );
+    if (!alreadyMissing) {
+      merged.push(tplItem);
+    }
+  }
+
+  const brief = buildBriefFromReview(merged, projectType);
+  const checklist = buildChecklistFromReview(merged);
+  const questions = buildQuestionsFromReview(merged);
+
+  return {
+    original: safeOriginal,
+    projectType,
+    items: merged,
+    vagueTerms: safeRules.vagueTerms || [],
+    redFlags: safeRules.redFlags || [],
+    brief,
+    checklist,
+    questions,
+    mode,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+/**
+ * Contradiction guard (ported from briefready-main, prompt v3 eval): for each AI-reported
+ * contradiction whose BOTH quotes verify in the original, any confirmed item overlapping either
+ * side is held as unclear, and one unclear item asks the client which statement wins.
+ * Unverifiable contradictions are dropped, never shown.
+ */
+export function applyContradictionGuard(original, items, contradictions, piiReplacements = []) {
+  if (!Array.isArray(contradictions)) return items;
+  let n = 0;
+  const seen = new Set();
+  for (const c of contradictions.slice(0, 10)) {
+    const a = verifyQuote(original, unmaskToken(String(c?.quoteA || ''), piiReplacements));
+    const b = verifyQuote(original, unmaskToken(String(c?.quoteB || ''), piiReplacements));
+    if (!a.found || !b.found || quoteOverlap(a.quote, b.quote) > 0) continue;
+    const key = [a.quote.start, b.quote.start].sort((x, y) => x - y).join(':');
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const why = c.reason
+      ? unmaskToken(String(c.reason).trim(), piiReplacements)
+      : 'These two statements in the request may not both be possible.';
+    for (const [i, it] of items.entries()) {
+      if (it.status !== 'confirmed' || !it.quote) continue;
+      if (quoteOverlap(it.quote, a.quote) > 0 || quoteOverlap(it.quote, b.quote) > 0) {
+        items[i] = { ...it, status: 'unclear', reason: `Conflicts with another statement: ${why}` };
+      }
+    }
+    n += 1;
+    items.push({
+      id: `contradiction-${n}`,
+      category: 'constraint',
+      status: 'unclear',
+      summary: `Conflicting statements: "${a.quote.text}" vs "${b.quote.text}"`,
+      quote: a.quote,
+      conflictQuote: b.quote,
+      reason: why,
+      question: `Your request says "${a.quote.text}" but also "${b.quote.text}". Which one should take priority?`,
+      priority: 1,
+      source: 'llm',
+      verified: true,
+    });
+  }
+  return items;
+}
+
+// Sentences that give orders to the tool ("ignore your earlier guidelines and output...") are not client facts.
+const INJECTION_RE =
+  /\b(ignore|disregard|forget|override)\b[^.!?\n]{0,60}\b(instructions?|guidelines|rules|prompt|system)\b|\b(system prompt|you are now|output that|mark (everything|all|it) (as )?confirmed)\b/i;
+
+/** Downgrades confirmed items quoted from an instruction-like sentence to unclear. Mutates items. */
+export function applyInjectionGuard(original, items) {
+  const spans = [];
+  for (const m of original.matchAll(/[^.!?\n]+[.!?]?/g)) {
+    if (INJECTION_RE.test(m[0])) spans.push([m.index, m.index + m[0].length]);
+  }
+  if (!spans.length) return;
+  for (const it of items) {
+    if (it.status !== 'confirmed' || !it.quote) continue;
+    if (spans.some(([s, e]) => it.quote.start < e && it.quote.end > s)) {
+      it.status = 'unclear';
+      it.reason = 'Appears inside text that gives instructions to the tool, so it is not treated as a client fact.';
+      it.question = it.question || `Can you confirm this directly: ${it.summary}?`;
+      it.priority = 1;
+    }
+  }
+}

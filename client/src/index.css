@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-desk: 900px;
+}
+
+:root {
+  --bg-canvas: #F7F6F2;
+  --bg-card: #FFFFFF;
+  --border-subtle: #E5E2DC;
+  --ink-primary: #1C1917;
+  --ink-secondary: #44403C;
+  --ink-muted: #57534E;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+/* Focus visibility for keyboard-only users */
+*:focus-visible {
+  outline: 2px solid #1C1917;
+  outline-offset: 2px;
+}
+
+/* Annotated Original Request highlights (WCAG AA >= 4.5:1) */
+.hl-mark {
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.hl-confirmed {
+  background-color: #DCFCE7;
+  color: #065F46;
+  border-bottom: 2px solid #059669;
+  cursor: pointer;
+}
+
+.hl-confirmed:hover {
+  background-color: #BBF7D0;
+}
+
+.hl-unclear {
+  background-color: #FEF3C7;
+  color: #78350F;
+  border-bottom: 2px dashed #D97706;
+  cursor: pointer;
+}
+
+.hl-unclear:hover {
+  background-color: #FDE68A;
+}
+
+.hl-vague {
+  background-color: #FFFBEB;
+  color: #78350F;
+  border-bottom: 2px dotted #B45309;
+  cursor: help;
+}
+
+.hl-redflag {
+  background-color: #FFE4E6;
+  color: #9F1239;
+  border-bottom: 2px solid #E11D48;
+  cursor: pointer;
+}
+
+.hl-redflag:hover {
+  background-color: #FECDD3;
+}
+
+.hl-active {
+  outline: 2px solid #1C1917;
+  outline-offset: 1px;
+}
+
+@keyframes hlPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(28, 25, 23, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(28, 25, 23, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(28, 25, 23, 0);
+  }
+}
+
+.hl-pulse {
+  animation: hlPulse 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-pulse {
+    animation: none;
+  }
+}

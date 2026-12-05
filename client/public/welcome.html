@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: know what the client actually asked for</title>
+<meta name="description" content="Paste a client request. BriefReady marks what is confirmed, unclear and missing, quotes the evidence, and drafts a brief that never fills gaps with guesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f7f6f2; --card:#fff; --line:#e5e2dc; --line-strong:#d6d3cc;
+  --ink:#1c1917; --ink-2:#44403c; --ink-3:#6b6560;
+  --accent:#4f46e5;
+  --ok:#14532d;  --ok-bg:#dcfce7;  --ok-mark:#86efac;
+  --warn:#78350f;--warn-bg:#fef3c7;--warn-mark:#fcd34d;
+  --miss:#7f1d1d;--miss-bg:#fee2e2;--miss-line:#fca5a5;
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+  --font:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:var(--r-sm);z-index:10}
+.skip:focus{top:12px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.mark svg{width:18px;height:18px;stroke:#fff}
+.nav{display:flex;align-items:center;gap:8px}
+.nav a.quiet{white-space:nowrap;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-2);padding:8px 12px;border-radius:var(--r-sm)}
+.nav a.quiet:hover{color:var(--ink);background:#efede8}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:var(--r-md);font:600 16px/1 var(--font);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s,border-color .15s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#3a3532}
+.btn-line{background:var(--card);color:var(--ink);border-color:var(--line-strong)}
+.btn-line:hover{border-color:var(--ink-3)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:15px}
+.hero{padding-top:72px;padding-bottom:88px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px;max-width:11ch}
+.lede{font-size:19px;color:var(--ink-2);max-width:40ch;margin:0 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin:22px 0 0;font-size:14px;color:var(--ink-3);display:flex;gap:8px;align-items:flex-start;max-width:44ch}
+.fine svg{flex:none;margin-top:3px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 1px 0 rgba(28,25,23,.04),0 24px 48px -28px rgba(28,25,23,.28);overflow:hidden}
+.demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.from{font-size:14px;color:var(--ink-3)}
+.from b{color:var(--ink);font-weight:600}
+.tabs{display:flex;background:#f1efea;border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;font:600 14px/1 var(--font);color:var(--ink-3);padding:9px 14px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(28,25,23,.12)}
+.panel{padding:24px 24px 22px}
+.panel[hidden]{display:none}
+.msg{font-size:18px;line-height:2.05;margin:0;color:var(--ink)}
+mark{color:inherit;background:none;padding:2px 1px;border-radius:2px;background-repeat:no-repeat;background-position:0 88%;background-size:0% 38%;transition:background-size .55s cubic-bezier(.2,.7,.2,1)}
+mark.ok{background-image:linear-gradient(var(--ok-mark),var(--ok-mark))}
+mark.warn{background-image:linear-gradient(var(--warn-mark),var(--warn-mark))}
+.lit mark{background-size:100% 38%}
+mark sup{font-size:11px;font-weight:700;letter-spacing:.01em;margin-left:3px;padding:2px 6px;border-radius:99px;vertical-align:4px;opacity:0;transition:opacity .3s .35s}
+.lit mark sup{opacity:1}
+mark.ok sup{background:var(--ok-bg);color:var(--ok)}
+mark.warn sup{background:var(--warn-bg);color:var(--warn)}
+.missing{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-strong)}
+.missing .mh{font-size:14px;font-weight:600;color:var(--ink-2);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-size:14px;font-weight:500;color:var(--miss);background:var(--miss-bg);border:1px dashed var(--miss-line);padding:4px 10px;border-radius:99px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:6px;border-radius:2px;display:inline-block}
+.brief{width:100%;border-collapse:collapse;font-size:16px}
+.brief th{text-align:left;font-weight:500;color:var(--ink-3);width:34%;padding:11px 12px 11px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.brief td{padding:11px 0;border-bottom:1px solid var(--line)}
+.brief tr:last-child th,.brief tr:last-child td{border-bottom:0}
+.quote{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.tbc{display:inline-block;font-size:14px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:2px 9px;border-radius:6px}
+.qs{margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qs li:last-child{border-bottom:0}
+.qs li::before{content:counter(q);font-weight:700;color:var(--ink-3);font-size:15px;line-height:1.6}
+.qs p{margin:0;font-size:16px}
+.why{grid-column:2;font-size:13px;color:var(--ink-3)}
+.copy{margin-top:14px}
+section.band{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 16px;max-width:18ch}
+.sub{color:var(--ink-2);font-size:18px;max-width:52ch;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:48px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:0 28px 0 0;margin-right:28px;border-right:1px solid var(--line)}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);font-weight:700;font-size:15px;margin-bottom:18px}
+.steps h3{font-size:20px;letter-spacing:-.015em;margin:0 0 8px}
+.steps p{margin:0;color:var(--ink-2);font-size:16px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.compare{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:baseline;padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--card)}
+.row .k{font-size:14px;color:var(--ink-3);font-weight:500}
+.row.bad{background:transparent;border-style:dashed}
+.row.bad .v{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--miss-line);text-decoration-thickness:2px}
+.row .who{grid-column:2;font-size:13px;color:var(--ink-3)}
+.end{padding:96px 0;text-align:center;border-top:1px solid var(--line)}
+.end h2{margin:0 auto 14px}
+.end .sub{margin:0 auto 30px}
+.end .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:960px){.hero{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:64px}h1{max-width:14ch}.rule{grid-template-columns:1fr;gap:40px}}
+@media (max-width:720px){body{font-size:16px}.wrap{padding:0 18px}.steps{grid-template-columns:1fr;gap:32px}.steps li{border-right:0;margin-right:0;padding:0 0 32px;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0;padding-bottom:0}section.band{padding:64px 0}.msg{font-size:16.5px;line-height:2.1}.panel{padding:20px 18px}.demo-top{padding:12px 14px}.tab{padding:9px 11px}.brief th{width:38%}.row{grid-template-columns:1fr;gap:4px}.row .who{grid-column:1}.nav .quiet.hide-sm{display:none}}
+@media (max-width:400px){.nav .btn{display:none}}
+@media (prefers-reduced-motion:reduce){mark,mark sup{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/welcome.html" aria-label="BriefReady home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+      BriefReady
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="quiet hide-sm" href="#how">How it works</a>
+
+      <a class="btn btn-dark btn-sm" href="/app">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1>Know what the client actually asked for.</h1>
+      <p class="lede">Paste a client request. BriefReady marks what's confirmed, unclear and missing, quotes the exact words behind each one, and drafts a brief that never fills a gap with a guess.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="/app">Review a request</a>
+        <a class="btn btn-line" href="#demo">See an example</a>
+      </div>
+      <p class="fine">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Client requests are never stored on our server. Emails and phone numbers can be masked before analysis.
+      </p>
+    </div>
+
+    <div class="demo" id="demo">
+      <div class="demo-top">
+        <span class="from">From <b>Meera, Sweet Crumbs Bakery</b></span>
+        <div class="tabs" role="tablist" aria-label="Example review">
+          <button class="tab" role="tab" id="t-review" aria-controls="p-review" aria-selected="true">Review</button>
+          <button class="tab" role="tab" id="t-brief" aria-controls="p-brief" aria-selected="false" tabindex="-1">Brief</button>
+          <button class="tab" role="tab" id="t-qs" aria-controls="p-qs" aria-selected="false" tabindex="-1">Questions</button>
+        </div>
+      </div>
+
+      <div class="panel" id="p-review" role="tabpanel" aria-labelledby="t-review" tabindex="0">
+        <p class="msg" id="msg">
+          Hi! We need a <mark class="ok">website for our bakery<sup>Confirmed</sup></mark>,
+          <mark class="ok">around five pages<sup>Confirmed</sup></mark>, something
+          <mark class="warn">modern and clean<sup>Unclear</sup></mark>. It must have an
+          <mark class="ok">online order form<sup>Confirmed</sup></mark>.
+          <mark class="warn">Ideally launch before Diwali<sup>Unclear</sup></mark>.
+          <mark class="warn">Budget is flexible<sup>Unclear</sup></mark>.
+          <mark class="warn">Can you also handle the logo?<sup>Unclear</sup></mark>
+        </p>
+        <div class="missing">
+          <p class="mh">Not mentioned anywhere</p>
+          <ul class="chips">
+            <li>Online payment</li><li>Who writes the content</li><li>Photos</li><li>Domain and hosting</li><li>Revision rounds</li>
+          </ul>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--ok-mark)"></i>Confirmed, with a quote</span>
+          <span><i style="background:var(--warn-mark)"></i>Unclear or vague</span>
+          <span><i style="background:var(--miss-bg);border:1px dashed var(--miss-line)"></i>Missing</span>
+        </div>
+      </div>
+
+      <div class="panel" id="p-brief" role="tabpanel" aria-labelledby="t-brief" tabindex="0" hidden>
+        <table class="brief">
+          <caption class="sr">Draft brief built only from confirmed details</caption>
+          <tr><th scope="row">Project</th><td>Bakery website<span class="quote">"website for our bakery"</span></td></tr>
+          <tr><th scope="row">Pages</th><td>About 5<span class="quote">"around five pages"</span></td></tr>
+          <tr><th scope="row">Must have</th><td>Online order form<span class="quote">"online order form"</span></td></tr>
+          <tr><th scope="row">Visual style</th><td><span class="tbc">To be confirmed</span></td></tr>
+          <tr><th scope="row">Launch date</th><td><span class="tbc">To be confirmed</span></td></tr>
+          <tr><th scope="row">Budget</th><td><span class="tbc">To be confirmed</span></td></tr>
+          <tr><th scope="row">Logo</th><td><span class="tbc">To be confirmed</span></td></tr>
+        </table>
+      </div>
+
+      <div class="panel" id="p-qs" role="tabpanel" aria-labelledby="t-qs" tabindex="0" hidden>
+        <ol class="qs" id="qs">
+          <li><p>Is Diwali a hard deadline, and what's the latest date the site can go live?</p><span class="why">Blocks the schedule</span></li>
+          <li><p>What budget range should I quote within?</p><span class="why">Blocks the quote</span></li>
+          <li><p>Should customers pay online when they order, or pay on pickup?</p><span class="why">Changes the build</span></li>
+          <li><p>Is the logo part of this project, or a separate quote?</p><span class="why">Changes the scope</span></li>
+          <li><p>Could you share two or three websites whose look you like?</p><span class="why">Defines "modern and clean"</span></li>
+        </ol>
+        <button class="btn btn-line btn-sm copy" id="copy" type="button">Copy questions</button>
+        <span class="sr" role="status" id="copy-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">From a messy message to a brief you can send back</h2>
+      <p class="sub">Works with WhatsApp messages, emails and call notes, in English, Hindi or Hinglish.</p>
+      <ol class="steps">
+        <li><h3>Paste the request</h3><p>Drop in the client's message exactly as they sent it. Nothing to tidy up first.</p></li>
+        <li><h3>Check every label</h3><p>Each confirmed detail shows the words it came from. Change any label you disagree with.</p></li>
+        <li><h3>Send the questions</h3><p>Copy the brief, the checklist and the client questions, ordered by what blocks you most.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="rule-h">
+    <div class="wrap rule">
+      <div>
+        <h2 id="rule-h">A gap stays a gap until the client fills it</h2>
+        <p class="sub">Other tools guess a deadline or a budget so the brief looks finished. BriefReady writes "To be confirmed" and turns it into a question, so you never quote against something the client didn't say.</p>
+      </div>
+      <div class="compare">
+        <div class="row bad"><span class="k">Launch date</span><span class="v">2 weeks</span><span class="who">A guess. The client never said this.</span></div>
+        <div class="row"><span class="k">Launch date</span><span class="v"><span class="tbc">To be confirmed</span></span><span class="who">Becomes question 1 for the client.</span></div>
+        <div class="row"><span class="k">Pages</span><span class="v">About 5</span><span class="who">Quoted: "around five pages"</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="end-h">
+    <div class="wrap">
+      <h2 id="end-h">Start your next project with fewer surprises</h2>
+      <p class="sub">Free to try. No account needed.</p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="/app">Review a request</a>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BriefReady</span>
+    <span>Built for freelancers who quote from evidence.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const msg = document.getElementById('msg');
+  const go = () => msg.classList.add('lit');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return go();
+  const marks = msg.querySelectorAll('mark');
+  marks.forEach((m, i) => { m.style.transitionDelay = (i * 0.16) + 's'; m.querySelector('sup').style.transitionDelay = (i * 0.16 + 0.35) + 's'; });
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { setTimeout(go, 250); io.disconnect(); } }, { threshold: .4 });
+  io.observe(msg);
+})();
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (t, focus) => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault();
+      select(tabs[(k + tabs.length) % tabs.length], true);
+    });
+  });
+})();
+document.getElementById('copy').addEventListener('click', async e => {
+  const text = [...document.querySelectorAll('#qs p')].map((p, i) => `${i + 1}. ${p.textContent}`).join('\n');
+  const status = document.getElementById('copy-status');
+  try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; status.textContent = 'Questions copied'; }
+  catch { e.target.textContent = 'Copy failed'; status.textContent = 'Copy failed'; }
+  setTimeout(() => { e.target.textContent = 'Copy questions'; }, 1800);
+});
+</script>
+</body>
+</html>

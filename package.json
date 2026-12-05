@@ -1,0 +1,10 @@
+{
+  "name": "briefready",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^1.52.0",
+    "zod": "^4.6.7"
+  }
+}

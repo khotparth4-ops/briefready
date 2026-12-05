@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm --prefix server ci && npm --prefix client ci
+      - run: npm --prefix server test
+      - run: npm --prefix client run build
+      - run: npm audit --omit=dev && npm --prefix server audit --omit=dev && npm --prefix client audit --omit=dev
+      - name: Rules-only eval baseline (offline, no key)
+        working-directory: server
+        run: node eval/run.js --config rules-only --split validation --force && node eval/score.js --config rules-only --split validation

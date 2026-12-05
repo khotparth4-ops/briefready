@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to BriefReady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f7f6f2; --card:#fff; --line:#e5e2dc; --line-strong:#d6d3cc;
+  --ink:#1c1917; --ink-2:#44403c; --ink-3:#6b6560;
+  --accent:#4f46e5;
+  --ok:#14532d; --ok-bg:#dcfce7; --ok-mark:#86efac;
+  --warn:#78350f; --warn-bg:#fef3c7; --warn-mark:#fcd34d;
+  --miss:#7f1d1d; --miss-bg:#fee2e2; --miss-line:#fca5a5;
+  --r-md:10px; --r-lg:16px;
+  --font:"Schibsted Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.55 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.left{display:flex;flex-direction:column;padding:28px 48px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em;align-self:flex-start}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.mark svg{width:18px;height:18px;stroke:#fff}
+.form-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0}
+.box{width:100%;max-width:400px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:0 0 8px}
+.intro{color:var(--ink-2);margin:0 0 28px}
+.btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:var(--r-md);font:600 16px/1 var(--font);cursor:pointer;border:1px solid transparent;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn-google{background:var(--card);color:var(--ink);border-color:var(--line-strong)}
+.btn-google:hover{border-color:var(--ink-3)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#3a3532}
+.btn[disabled]{opacity:.55;cursor:progress}
+.or{display:flex;align-items:center;gap:14px;color:var(--ink-3);font-size:14px;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.field{margin-bottom:16px}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+label{font-weight:600;font-size:15px}
+.link{background:none;border:0;padding:0;font:500 14px/1.4 var(--font);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link:hover{color:var(--ink)}
+.input{position:relative}
+input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--card);font:400 16px var(--font);color:var(--ink)}
+input:hover{border-color:var(--ink-3)}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.18)}
+input[aria-invalid="true"]{border-color:#b91c1c}
+.has-toggle input{padding-right:72px}
+.toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font:600 14px var(--font);color:var(--ink-2);padding:8px 10px;border-radius:6px;cursor:pointer}
+.toggle:hover{background:#f1efea}
+.hint{font-size:13px;color:var(--ink-3);margin-top:6px}
+.err{font-size:14px;color:#991b1b;margin-top:6px}
+.status{border-radius:var(--r-md);padding:12px 14px;font-size:14px;margin-bottom:18px}
+.status.bad{background:var(--miss-bg);color:var(--miss)}
+.status.good{background:var(--ok-bg);color:var(--ok)}
+.status.info{background:var(--warn-bg);color:var(--warn)}
+.status:empty{display:none}
+.switch{margin:22px 0 0;text-align:center;color:var(--ink-2);font-size:15px}
+.guest{display:block;text-align:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+.guest a{font-weight:600}
+.legal{font-size:13px;color:var(--ink-3);text-align:center;margin-top:8px}
+.right{background:#efede8;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:48px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;max-width:440px;width:100%;box-shadow:0 24px 48px -30px rgba(28,25,23,.3)}
+.sheet .who{font-size:14px;color:var(--ink-3);margin:0 0 12px}
+.sheet .who b{color:var(--ink);font-weight:600}
+.sheet q{display:block;font-size:20px;line-height:1.9;quotes:none}
+mark{color:inherit;padding:2px 1px;background:linear-gradient(var(--warn-mark),var(--warn-mark)) no-repeat 0 88%/100% 38%}
+mark.ok{background-image:linear-gradient(var(--ok-mark),var(--ok-mark))}
+.out{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-strong);display:grid;gap:10px;font-size:15px}
+.out div{display:flex;justify-content:space-between;gap:12px}
+.out span:first-child{color:var(--ink-3)}
+.tbc{font-size:14px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:2px 9px;border-radius:6px}
+.caption{font-size:14px;color:var(--ink-3);margin:18px 0 0;max-width:40ch}
+[hidden]{display:none!important}
+@media (max-width:900px){.page{grid-template-columns:1fr}.right{display:none}.left{padding:20px 20px 32px}.form-wrap{align-items:flex-start;padding:36px 0 0}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="left">
+    <header><a class="brand" href="/welcome.html" aria-label="BriefReady home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+      BriefReady
+    </a></header>
+
+    <main class="form-wrap">
+      <div class="box">
+        <h1 id="title">Welcome back</h1>
+        <p class="intro" id="intro">Sign in to open your saved briefs.</p>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <button class="btn btn-google" id="google" type="button">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="or">or use your email</div>
+
+        <form id="form" novalidate>
+          <div class="field">
+            <div class="field-top"><label for="email">Email</label></div>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+            <div class="err" id="email-err" hidden></div>
+          </div>
+
+          <div class="field" id="pw-field">
+            <div class="field-top">
+              <label for="password">Password</label>
+              <button class="link" type="button" id="forgot">Forgot password?</button>
+            </div>
+            <div class="input has-toggle">
+              <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" aria-describedby="pw-hint pw-err">
+              <button class="toggle" type="button" id="show" aria-controls="password" aria-pressed="false">Show</button>
+            </div>
+            <div class="hint" id="pw-hint" hidden>At least 6 characters.</div>
+            <div class="err" id="pw-err" hidden></div>
+          </div>
+
+          <button class="btn btn-dark" id="submit" type="submit">Sign in</button>
+        </form>
+
+        <p class="switch" id="switch"></p>
+        <p class="guest">Just trying it out? <a href="/app" id="guest">Continue as a guest</a></p>
+        <p class="legal">Client requests are never stored on our server.</p>
+      </div>
+    </main>
+  </div>
+
+  <aside class="right" aria-label="Example">
+    <div>
+      <div class="sheet">
+        <p class="who">From <b>Rohan, Fitlab Studio</b></p>
+        <q>Need an app for <mark class="ok">booking gym classes</mark>, <mark>should feel premium</mark>, <mark>launch ASAP</mark>.</q>
+        <div class="out">
+          <div><span>Core feature</span><span>Class booking</span></div>
+          <div><span>Look and feel</span><span class="tbc">To be confirmed</span></div>
+          <div><span>Launch date</span><span class="tbc">To be confirmed</span></div>
+        </div>
+      </div>
+      <p class="caption">Your briefs, labels and client questions are saved to your account, ready when the client replies.</p>
+    </div>
+  </aside>
+</div>
+
+<script type="module">
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+const APP_URL = "/app";
+const FIREBASE_VERSION = "10.12.2";
+
+const $ = id => document.getElementById(id);
+const ui = {
+  title: $("title"), intro: $("intro"), status: $("status"), form: $("form"),
+  email: $("email"), pw: $("password"), pwField: $("pw-field"), pwHint: $("pw-hint"),
+  emailErr: $("email-err"), pwErr: $("pw-err"), forgot: $("forgot"), show: $("show"),
+  submit: $("submit"), google: $("google"), sw: $("switch"),
+};
+
+const MODES = {
+  signin: { title: "Welcome back", intro: "Sign in to open your saved briefs.", submit: "Sign in", sw: ['New to BriefReady?', 'Create an account', 'signup'] },
+  signup: { title: "Create your account", intro: "Save every brief, label and client question in one place.", submit: "Create account", sw: ['Already have an account?', 'Sign in', 'signin'] },
+  reset:  { title: "Reset your password", intro: "Enter your account email and we'll send you a reset link.", submit: "Send reset link", sw: ['Remembered it?', 'Back to sign in', 'signin'] },
+};
+let mode = new URLSearchParams(location.search).get("mode");
+if (!MODES[mode]) mode = "signin";
+
+function setMode(m, focus) {
+  mode = m; const c = MODES[m];
+  ui.title.textContent = c.title; ui.intro.textContent = c.intro; ui.submit.textContent = c.submit;
+  ui.pwField.hidden = m === "reset";
+  ui.google.hidden = m === "reset";
+  document.querySelector(".or").hidden = m === "reset";
+  ui.forgot.hidden = m !== "signin";
+  ui.pwHint.hidden = m !== "signup";
+  ui.pw.autocomplete = m === "signup" ? "new-password" : "current-password";
+  ui.sw.innerHTML = "";
+  ui.sw.append(c.sw[0] + " ");
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "link"; b.textContent = c.sw[1];
+  b.onclick = () => setMode(c.sw[2], true);
+  ui.sw.append(b);
+  clearErrors(); say("");
+  document.title = c.title + " | BriefReady";
+  history.replaceState(null, "", m === "signin" ? location.pathname : `?mode=${m}`);
+  if (focus) ui.email.focus();
+}
+
+function say(msg, kind = "info") { ui.status.className = "status " + kind; ui.status.textContent = msg; }
+function fieldError(input, box, msg) { input.setAttribute("aria-invalid", msg ? "true" : "false"); box.textContent = msg || ""; box.hidden = !msg; }
+function clearErrors() { fieldError(ui.email, ui.emailErr, ""); fieldError(ui.pw, ui.pwErr, ""); }
+function busy(on) { [ui.submit, ui.google].forEach(b => b.disabled = on); ui.submit.setAttribute("aria-busy", on); }
+
+ui.forgot.onclick = () => setMode("reset", true);
+ui.show.onclick = () => {
+  const on = ui.pw.type === "password";
+  ui.pw.type = on ? "text" : "password";
+  ui.show.textContent = on ? "Hide" : "Show";
+  ui.show.setAttribute("aria-pressed", on);
+};
+
+const ERRORS = {
+  "auth/invalid-credential": "That email and password don't match. Check both and try again.",
+  "auth/wrong-password": "That email and password don't match. Check both and try again.",
+  "auth/user-not-found": "There's no account with that email. Create one instead.",
+  "auth/email-already-in-use": "An account with that email already exists. Sign in instead.",
+  "auth/weak-password": "Use a password with at least 6 characters.",
+  "auth/invalid-email": "Enter a valid email address, like name@example.com.",
+  "auth/too-many-requests": "Too many attempts. Wait a few minutes, then try again.",
+  "auth/network-request-failed": "You're offline. Check your connection and try again.",
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+  "auth/unauthorized-domain": "This domain isn't authorised in Firebase yet. Add it under Authentication > Settings.",
+  "auth/operation-not-allowed": "This sign-in method isn't turned on in Firebase yet.",
+};
+const explain = e => ERRORS[e?.code] || "Something went wrong. Try again.";
+
+const configured = Object.values(firebaseConfig).every(Boolean);
+let fb = null;
+async function firebase() {
+  if (fb) return fb;
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+  const [{ initializeApp }, auth] = await Promise.all([import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`)]);
+  const app = initializeApp(firebaseConfig);
+  fb = { ...auth, auth: auth.getAuth(app) };
+  return fb;
+}
+
+if (configured) {
+  firebase().then(({ auth, onAuthStateChanged }) => {
+    onAuthStateChanged(auth, user => { if (user) location.replace(APP_URL); });
+  }).catch(() => say("Couldn't load sign-in. Check your connection and refresh.", "bad"));
+}
+
+function previewNotice() { say("Sign-in isn't connected yet. Add the Firebase config in login.html to turn it on.", "info"); }
+
+ui.google.onclick = async () => {
+  if (!configured) return previewNotice();
+  busy(true); say("");
+  try {
+    const { auth, GoogleAuthProvider, signInWithPopup } = await firebase();
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+    location.replace(APP_URL);
+  } catch (e) {
+    if (e?.code !== "auth/popup-closed-by-user" && e?.code !== "auth/cancelled-popup-request") say(explain(e), "bad");
+  } finally { busy(false); }
+};
+
+ui.form.addEventListener("submit", async ev => {
+  ev.preventDefault(); clearErrors(); say("");
+  const email = ui.email.value.trim(), pw = ui.pw.value;
+  let ok = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fieldError(ui.email, ui.emailErr, "Enter a valid email address, like name@example.com."); ok = false; }
+  if (mode !== "reset" && pw.length < 6) { fieldError(ui.pw, ui.pwErr, mode === "signup" ? "Use at least 6 characters." : "Enter your password."); ok = false; }
+  if (!ok) { (ui.email.getAttribute("aria-invalid") === "true" ? ui.email : ui.pw).focus(); return; }
+  if (!configured) return previewNotice();
+  busy(true);
+  try {
+    const f = await firebase();
+    if (mode === "signin") { await f.signInWithEmailAndPassword(f.auth, email, pw); location.replace(APP_URL); }
+    else if (mode === "signup") { await f.createUserWithEmailAndPassword(f.auth, email, pw); location.replace(APP_URL); }
+    else { await f.sendPasswordResetEmail(f.auth, email); say(`If an account exists for ${email}, a reset link is on its way. Check your inbox.`, "good"); }
+  } catch (e) {
+    const msg = explain(e);
+    if (e?.code === "auth/invalid-email") fieldError(ui.email, ui.emailErr, msg);
+    else if (e?.code === "auth/weak-password") fieldError(ui.pw, ui.pwErr, msg);
+    else say(msg, "bad");
+  } finally { busy(false); }
+});
+
+setMode(mode);
+</script>
+</body>
+</html>
