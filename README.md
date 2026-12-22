@@ -9,7 +9,7 @@ Paste a client's project request (a chat message or an email). BriefReady shows:
 
 It then drafts a brief and a checklist that use confirmed details only. Everything else reads "TO BE CONFIRMED". It also lists the questions to send the client, ready to paste into an email or WhatsApp.
 
-Live: https://briefready-gamma.vercel.app
+Live: https://briefready-ashen.vercel.app
 
 > Don't assume. Understand before you build.
 
